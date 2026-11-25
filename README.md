@@ -87,20 +87,35 @@ Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) ru
 | Slot | Where | Photo | |
 | --- | --- | --- | --- |
 | `homeHero` | Home hero (full width) | `single-candle-cedar-shelf.jpg` (one lit ikari candle by a cedar pillar) | ✓ |
-| `homeMaker` | Home · the maker | `hand-held-candle-iron-holder.jpg` (hand holding a candle in an iron teshoku) | ✓ |
+| `homeMaker` | Home · the maker | `hand-layering-wax.webp` (gloved hand rubbing wax onto candles) | ✓ |
 | `homeConcept` | Home · philosophy | `candles-holders-window-table.jpg` (candles on holders by a window) | ✓ |
 | `homeHistory` | Home · history | — | **missing**: an old photo of the workshop |
 | `homeAbout` | Home · what makes 和蝋燭 different | `flame-closeup-wick.jpg` (swaying flame and hollow wick) | ✓ |
-| `homeShop` | Home · "Shop our candles" | `painted-candles-tray.jpg` (rows of painted candles; only 400px wide, a larger version would help) | ✓ |
-| `homeDesign` | Home · "Design your own" | — | **missing**: the painter at work |
-| `designWelcome` | Design · step 0 (full bleed) | `candles-holders-window-table.jpg` | ✓ |
+| `homeShop` | Home · "Shop our candles" | `painted-candles-tray.jpg` (only 400px wide; a larger version would help) | ✓ |
+| `homeDesign` | Home · "Design your own" | `gift-box-painted-candles.jpg` | ✓ |
 | Product · `teshoku-hand-forged` | Hand-forged teshoku | `hand-held-candle-iron-holder.jpg` | ✓ |
 | Product · `ikari-gata-15-monme` | Ikari-gata candle | `single-candle-cedar-shelf.jpg` (representative) | ✓ |
 | Product · `painted-2-monme-western-flowers` | Painted 2 monme, Western flowers set | `gift-box-painted-candles.jpg` | ✓ |
 | Products · the other 92 | Shop grid and product pages | — | **missing**: one photo per product (add to `PRODUCT_PHOTOS`) |
-| Making steps 1–7 | Shown as drawn ink animations in the design flow | — | optional: close-ups of each step |
 
-The attached bench-and-shoji photo was used as a **style reference only** (soft daylight, low table, lots of empty space) and is not on the site.
+**Design flow studio scenes** (`DESIGN_SCENES` in `src/lib/photos.ts`): each step of `/design` stands in the workshop. The photo fills the left half (a top band on phones), crossfades between steps and drifts slowly. The "From the workshop" note sits on it, and the live candle sketch is pinned on top like a work card.
+
+| Step | Scene photo | Pinned second photo |
+| --- | --- | --- |
+| 0 Welcome (full screen) | `candles-holders-window-table.jpg` | — |
+| 1 Why Japanese candles | `lighting-candle-holder.webp` (cards: `ladle-melted-wax.webp`, `wick-tray.jpg`, `flame-closeup-wick.jpg`) | — |
+| 2 Shape and size | `single-candle-cedar-shelf.jpg` | — |
+| 3 Wax | `ladle-melted-wax.webp` | `wicks-on-skewers.webp` |
+| 4 Molding | `wick-tray.jpg` (drawn molding animation in the panel) | — |
+| 5 Hand layering | `hand-layering-wax.webp` | — |
+| 6 Your design | `gift-box-painted-candles.jpg` | `painted-candles-tray.jpg` |
+| 7 Finishing | `flame-closeup-wick.jpg` | — |
+| 8 Send | `hand-held-candle-iron-holder.jpg` | — |
+| Sent | `lighting-candle-holder.webp` | — |
+
+Still missing for the flow: a photo of the **wooden molds** (step 4) and of the **painter at work** (step 6). Set `src: null` on a scene to show a labelled stone block instead.
+
+The attached bench-and-shoji photo was used as a **style reference only** (soft daylight, low table, lots of empty space) and is not on the site; the screenshot attachment was a bug report, not a photo.
 
 ## What's demo and what's real
 

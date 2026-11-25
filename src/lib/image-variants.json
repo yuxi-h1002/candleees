@@ -24,6 +24,33 @@
     640,
     828
   ],
+  "/images/hand-layering-wax.webp": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440,
+    1920
+  ],
+  "/images/ladle-melted-wax.webp": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440,
+    1920
+  ],
+  "/images/lighting-candle-holder.webp": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440,
+    1920
+  ],
   "/images/painted-candles-tray.jpg": [
     256,
     384,
@@ -36,5 +63,23 @@
     828,
     1080,
     1440
+  ],
+  "/images/wick-tray.jpg": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440,
+    1920
+  ],
+  "/images/wicks-on-skewers.webp": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440,
+    1920
   ]
 }

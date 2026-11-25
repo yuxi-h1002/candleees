@@ -52,10 +52,12 @@ type Props = {
   flame?: boolean;
   label?: string;
   className?: string;
+  /** Crop the empty margins (used for the small work card on the studio photo). */
+  compact?: boolean;
 };
 
 /** Live candle preview drawn in thin ink lines on a stone ground. */
-export function CandlePreview({ design, thickness = 1, showFinish = true, showDesign = true, rough = false, flame = false, label, className = "" }: Props) {
+export function CandlePreview({ design, thickness = 1, showFinish = true, showDesign = true, rough = false, flame = false, label, className = "", compact = false }: Props) {
   const id = useId().replace(/:/g, "");
   const h = HEIGHT[design.size];
   const w = HALF_W[design.size] * thickness;
@@ -67,7 +69,7 @@ export function CandlePreview({ design, thickness = 1, showFinish = true, showDe
 
   return (
     <figure className={`candle-preview ${className}`}>
-      <svg aria-label={label} role="img" viewBox="0 0 200 320">
+      <svg aria-label={label} role="img" viewBox={compact ? "40 0 120 312" : "0 0 200 320"}>
         <defs>
           <clipPath id={`body-${id}`}>
             <path d={d} />
