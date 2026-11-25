@@ -39,7 +39,7 @@ If `SITE_PASSWORD` is missing, a deployed site refuses all requests (503) rather
 
 | Area | Routes | Language |
 | --- | --- | --- |
-| **Home**: hero, the maker, philosophy, a short history, what makes 和蝋燭 different, Shop / Design choices | `/` | EN default (JP toggle) |
+| **Home**: hero, the maker, philosophy, what makes 和蝋燭 different, Shop / Design choices | `/` | EN default (JP toggle) |
 | **Shop**: 95 products, category filters, toolbar count; product page with Add to cart (sign-in prompt, then back to the product) | `/shop`, `/shop/[id]` | EN default |
 | **Design your own**: 9 screens (welcome → why → shape & size → wax → molding → hand layering → design → finishing → send), live ink-line candle preview, "From the workshop" notes from /flow and /about | `/design` | EN default |
 | **Account**: Cart, Orders (shop + custom, with status pills), Messages (one chat per custom order) | `/account?tab=cart\|orders\|messages`, `/checkout` | EN default |
@@ -89,7 +89,6 @@ Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) ru
 | `homeHero` | Home hero (full width) | `single-candle-cedar-shelf.jpg` (one lit ikari candle by a cedar pillar) | ✓ |
 | `homeMaker` | Home · the maker | `hand-layering-wax.webp` (gloved hand rubbing wax onto candles) | ✓ |
 | `homeConcept` | Home · philosophy | `candles-holders-window-table.jpg` (candles on holders by a window) | ✓ |
-| `homeHistory` | Home · history | — | **missing**: an old photo of the workshop |
 | `homeAbout` | Home · what makes 和蝋燭 different | `flame-closeup-wick.jpg` (swaying flame and hollow wick) | ✓ |
 | `homeShop` | Home · "Shop our candles" | `painted-candles-tray.jpg` (only 400px wide; a larger version would help) | ✓ |
 | `homeDesign` | Home · "Design your own" | `gift-box-painted-candles.jpg` | ✓ |

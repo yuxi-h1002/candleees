@@ -30,7 +30,6 @@ function SignIn() {
               placeholder={isArtisan ? "studio@example.jp" : "you@example.com"}
               providers={isArtisan ? ["line", "google"] : ["google", "apple"]}
               role={isArtisan ? "artisan" : "customer"}
-              sub={isArtisan ? t("デモ版：どのボタンでもパスワードなしでログインできます。", "Demo: any option signs you in, no password needed.") : t("デモ版：どのボタンでもパスワードなしでログインできます。", "Demo: any option signs you in, no password needed.")}
               title={isArtisan ? t("工房の管理画面にログイン", "Sign in to your studio") : t("ログイン・新規登録", "Sign in or create an account")}
             >
               <p className="flow-fine">

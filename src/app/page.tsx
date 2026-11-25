@@ -6,7 +6,7 @@ import Image from "@/components/k-image";
 import { useLang } from "@/components/lang-provider";
 import { SlotPhoto } from "@/components/photo";
 import { PHOTOS } from "@/lib/photos";
-import { ABOUT_POINTS, CONCEPT, HISTORY } from "@/lib/studio";
+import { ABOUT_POINTS, CONCEPT } from "@/lib/studio";
 
 const reveal = {
   initial: { opacity: 0, y: 18 },
@@ -19,8 +19,6 @@ export default function Home() {
   const { t, pick } = useLang();
   const maker = CONCEPT[0];
   const philosophy = CONCEPT[1] ?? CONCEPT[0];
-  // a brief history: four moments from /history
-  const history = ["室町時代", "1887年（明治20年）", "1991年", "現在"].map((era) => HISTORY.find((h) => h.era?.ja === era)).filter((h): h is (typeof HISTORY)[number] => Boolean(h));
   const points = ["原料", "芯", "油煙・スス"].map((title) => ABOUT_POINTS.find((p) => p.title.ja === title)).filter((p): p is (typeof ABOUT_POINTS)[number] => Boolean(p));
 
   return (
@@ -71,31 +69,7 @@ export default function Home() {
         </section>
       ) : null}
 
-      {/* 4. history */}
-      {history.length ? (
-        <section className="story-band stone">
-          <div className="story-band-inner">
-            <motion.div {...reveal} className="story-band-head">
-              <p className="eyebrow">{t("歴史", "History")}</p>
-              <h2>{t("ろうそくの歩み", "A short history")}</h2>
-              <SlotPhoto className="history-photo" ratio="3 / 2" sizes="(max-width: 900px) 100vw, 30vw" slot="homeHistory" />
-            </motion.div>
-            <ol className="history-list">
-              {history.map((h, i) => (
-                <motion.li key={i} {...reveal}>
-                  {h.era ? <span className="history-era">{pick(h.era)}</span> : null}
-                  <div>
-                    {h.title ? <h3>{pick(h.title)}</h3> : null}
-                    <p>{pick(h.body)}</p>
-                  </div>
-                </motion.li>
-              ))}
-            </ol>
-          </div>
-        </section>
-      ) : null}
-
-      {/* 5. what makes 和蝋燭 different */}
+      {/* 4. what makes 和蝋燭 different */}
       <section className="story-screen">
         <motion.div {...reveal} className="story-photo">
           <SlotPhoto position="center 30%" ratio="4 / 5" sizes="(max-width: 900px) 100vw, 45vw" slot="homeAbout" />
@@ -114,7 +88,7 @@ export default function Home() {
         </motion.div>
       </section>
 
-      {/* 6. two choices */}
+      {/* 5. two choices */}
       <section className="home-choices">
         <Link className="home-choice" href="/shop">
           <SlotPhoto ratio="4 / 3" sizes="(max-width: 900px) 100vw, 50vw" slot="homeShop" />
