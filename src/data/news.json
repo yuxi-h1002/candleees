@@ -1,0 +1,57 @@
+{
+  "updatedAt": "2026-11-25T00:00:00.000Z",
+  "sample": true,
+  "note": "SAMPLE ITEMS so the demo works before the first run of scripts/fetch-news.mjs. They are placeholders, not real news. The weekly GitHub Action replaces this file.",
+  "items": [
+    {
+      "id": "sample-1",
+      "sample": true,
+      "topic": "kyoto-craft",
+      "title": "[Sample] Kyoto traditional craft fair announces winter dates",
+      "source": "Sample data",
+      "date": "2026-11-20",
+      "url": "",
+      "why": { "ja": "冬の工芸市は、絵ろうそくを直接見てもらえる機会です。", "en": "A winter craft fair is a chance to show painted candles in person." }
+    },
+    {
+      "id": "sample-2",
+      "sample": true,
+      "topic": "wa-rousoku",
+      "title": "[Sample] Temples look for plant-wax candles for New Year services",
+      "source": "Sample data",
+      "date": "2026-11-18",
+      "url": "",
+      "why": { "ja": "お正月前は朱のろうそくの需要が高まる時期です。", "en": "Demand for vermilion candles rises before New Year." }
+    },
+    {
+      "id": "sample-3",
+      "sample": true,
+      "topic": "candle-trend",
+      "title": "[Sample] Natural-wax candles keep growing in European gift shops",
+      "source": "Sample data",
+      "date": "2026-11-14",
+      "url": "",
+      "why": { "ja": "植物の蝋であることを英語でも伝えると、海外のお客様に届きやすくなります。", "en": "Saying \"plant wax\" clearly in English helps reach customers abroad." }
+    },
+    {
+      "id": "sample-4",
+      "sample": true,
+      "topic": "home-fragrance",
+      "title": "[Sample] Home-fragrance buyers ask for low-soot, unscented options",
+      "source": "Sample data",
+      "date": "2026-11-10",
+      "url": "",
+      "why": { "ja": "ススが少ないという和ろうそくの特長が、そのまま選ばれる理由になります。", "en": "Low soot, a natural strength of Japanese candles, is exactly what these buyers want." }
+    },
+    {
+      "id": "sample-5",
+      "sample": true,
+      "topic": "kyoto-craft",
+      "title": "[Sample] Visitors to Kyoto book more hands-on craft experiences",
+      "source": "Sample data",
+      "date": "2026-11-06",
+      "url": "",
+      "why": { "ja": "体験や工房見学の案内を、英語でも用意しておくと良いかもしれません。", "en": "An English page about visits or workshops could help." }
+    }
+  ]
+}
