@@ -1,0 +1,119 @@
+# 京蝋燭なかむら · Kyo-rousoku Nakamura — demo site
+
+A demo website for 京蝋燭なかむら (有限会社中村ローソク, Nakamura Rousoku Co., Ltd.), a handmade Japanese candle (和蝋燭) workshop in Fushimi, Kyoto. It belongs to the same family as the **kobo v2** map demo: same stack, same design system (Karla, monochrome ink on white, warm stone surfaces, uppercase tracked labels, thin rules, 4px corners) and the same building blocks (language switch, mock sign-in, localStorage store, "AI · Demo" pattern, password gate, asset optimizer).
+
+**This is a demo.** There is no database and no external API call. Anything "live" or "AI" is faked with local data, localStorage and seeded pseudo-random numbers, and every AI element is labelled **AI · Demo**.
+
+## Run it
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Needs Node 18+ (built and tested with Node 26).
+
+## Demo accounts
+
+Sign-in is a mock (no passwords, no real providers), same as kobo v2: one cookie per role (`nakamura_customer_session`, `nakamura_artisan_session`), so one browser can be a customer and the artisan at the same time.
+
+| Role | How | Shown as |
+| --- | --- | --- |
+| Customer | Header → **Sign in → Customer**, then any button (Google / Apple) or any email | Claire Martin · claire@example.com (or the email you typed) |
+| Artisan | Header → **Sign in → Artisan**, then any button (LINE / Google) or any email | 工房スタッフ（デモ） · studio@example.jp |
+
+Tip: open the customer site and `/artisan` in two tabs. The store syncs across tabs, so a design sent by the customer appears in the artisan's Orders straight away, and replies flow back.
+
+## Password protection (for deployment)
+
+Carried over from kobo v2 (`src/proxy.ts`, `src/app/access/route.ts`, `src/lib/access.ts`): every request, including pages, photos and JS bundles, needs the password first. A correct password sets an HttpOnly cookie for 14 days. "This is a test website." is the last line of every page and of the password page.
+
+| Variable | |
+| --- | --- |
+| `SITE_PASSWORD` | The password you share with your audience. |
+| `SITE_ACCESS_SECRET` | Any long random string. Changing it (or the password) signs everyone out. |
+
+If `SITE_PASSWORD` is missing, a deployed site refuses all requests (503) rather than going public. In `npm run dev` the site is open when it's unset; add it to `.env.local` to try the gate (see `.env.example`).
+
+## Structure
+
+| Area | Routes | Language |
+| --- | --- | --- |
+| **Home**: hero, the maker, philosophy, a short history, what makes 和蝋燭 different, Shop / Design choices | `/` | EN default (JP toggle) |
+| **Shop**: 95 products, category filters, toolbar count; product page with Add to cart (sign-in prompt, then back to the product) | `/shop`, `/shop/[id]` | EN default |
+| **Design your own**: 9 screens (welcome → why → shape & size → wax → molding → hand layering → design → finishing → send), live ink-line candle preview, "From the workshop" notes from /flow and /about | `/design` | EN default |
+| **Account**: Cart, Orders (shop + custom, with status pills), Messages (one chat per custom order) | `/account?tab=cart\|orders\|messages`, `/checkout` | EN default |
+| Shopping guide summaries | `/info/shipping`, `/info/terms`, `/info/legal`, `/info/privacy` | EN default |
+| Sign in | `/sign-in?role=customer\|artisan&next=…` | — |
+| **Artisan**: ホーム (live storefront with Edit links) / 商品 (price, stock, visible) / 注文 (custom requests, shop orders, inquiries) / 分析 (monthly letter + craft news) | `/artisan`, `/artisan/shop`, `/artisan/orders`, `/artisan/orders/[id]`, `/artisan/analytics` | JP default (EN toggle) |
+
+Each side remembers its own language (`nakamura-lang` in localStorage): customer pages default to English, `/artisan/*` to Japanese.
+
+## Where the data lives
+
+| What | Where |
+| --- | --- |
+| Studio facts and text (concept, about, history, 7 making steps, knowledge, custom orders, shop info, burn times, shopping guide, legal rows) | `src/lib/studio.ts` |
+| Product catalogue (name, tax-included price, monme size, dimensions, wax, burn time, set count, description, category, source URL) | `src/lib/products.ts` |
+| Raw scrape both files were curated from | `data/scrape/raw.json` |
+| Design-flow options and teaching notes | `src/lib/design.ts` |
+| Photo slots | `src/lib/photos.ts` |
+| Runtime demo data: artisan edits (price/stock/visible), cart, orders, custom requests + chats, contact inquiries | `localStorage["nakamura-store"]` via `src/lib/store.ts` (seed in `src/lib/seed.ts`). Reset from the artisan sidebar ("デモデータをリセット") or by clearing site data. |
+| Design draft in progress (survives the sign-in detour) | `localStorage["nakamura-design-draft"]` |
+| Craft news | `src/data/news.json` |
+
+All text is bilingual (`L = { ja, en }`). The Japanese is the studio's own wording from https://www.kyorousoku.jp; the English sits next to it, with the studio's terms glossed (haze-rō (sumac wax), e-rōsoku (hand-painted candle), monme (匁)…). Where the site contradicts itself (founding year 1887 vs 1888, free shipping ¥11,000 vs ¥10,800), the choice is noted in a code comment. The studio's map coordinates are not published, so the footer pin is **approximate** (beside Takeda Station, which the site says is a 3-minute walk away); set the exact point in `STUDIO.lat/lng` before going live.
+
+## Rerun the scraper
+
+```bash
+npm run scrape      # node scripts/scrape-kyorousoku.mjs → data/scrape/raw.json
+```
+
+Dependency-free, sequential requests ~0.5 s apart, HTML only: it never downloads images, CSS, fonts or icons. Text baked into images (headings, banners, the 7 steps on /flow) is read from the `alt` attribute. `products.ts` and `studio.ts` are curated by hand from `raw.json` (translations, slugs, glosses), so after a rescrape, diff `raw.json` and update them.
+
+## Craft news (weekly)
+
+```bash
+npm run fetch:news  # node scripts/fetch-news.mjs → src/data/news.json
+```
+
+Pulls Google News RSS for 「京都 伝統工芸」, 「和蝋燭」, "candle trend Japan" and "home fragrance candle market", keeps up to 6 items, and adds a fixed per-topic "why it matters" line (no AI call). `.github/workflows/fetch-news.yml` runs it every **Monday 06:00 JST** (Sunday 21:00 UTC) and commits `news.json` when it changes; it can also be started by hand from the Actions tab. Until the first run, `news.json` holds **clearly marked sample items** ("[Sample]", source "Sample data").
+
+## Photos and image slots
+
+Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) runs before `npm run dev` and `npm run build`: it caps and re-encodes images, writes blur placeholders and pre-encodes AVIF variants into `public/_img/`. **Drop a new photo into `public/images/`, point the slot at it in `src/lib/photos.ts`, and it's sized automatically.** Any slot without a photo renders a plain stone (#f1ede7) block in the right aspect ratio with a small uppercase label; products without a photo show the same block with the product name. No stock or AI-generated images are used.
+
+| Slot | Where | Photo | |
+| --- | --- | --- | --- |
+| `homeHero` | Home hero (full width) | `single-candle-cedar-shelf.jpg` (one lit ikari candle by a cedar pillar) | ✓ |
+| `homeMaker` | Home · the maker | `hand-held-candle-iron-holder.jpg` (hand holding a candle in an iron teshoku) | ✓ |
+| `homeConcept` | Home · philosophy | `candles-holders-window-table.jpg` (candles on holders by a window) | ✓ |
+| `homeHistory` | Home · history | — | **missing**: an old photo of the workshop |
+| `homeAbout` | Home · what makes 和蝋燭 different | `flame-closeup-wick.jpg` (swaying flame and hollow wick) | ✓ |
+| `homeShop` | Home · "Shop our candles" | `painted-candles-tray.jpg` (rows of painted candles; only 400px wide, a larger version would help) | ✓ |
+| `homeDesign` | Home · "Design your own" | — | **missing**: the painter at work |
+| `designWelcome` | Design · step 0 (full bleed) | `candles-holders-window-table.jpg` | ✓ |
+| Product · `teshoku-hand-forged` | Hand-forged teshoku | `hand-held-candle-iron-holder.jpg` | ✓ |
+| Product · `ikari-gata-15-monme` | Ikari-gata candle | `single-candle-cedar-shelf.jpg` (representative) | ✓ |
+| Product · `painted-2-monme-western-flowers` | Painted 2 monme, Western flowers set | `gift-box-painted-candles.jpg` | ✓ |
+| Products · the other 92 | Shop grid and product pages | — | **missing**: one photo per product (add to `PRODUCT_PHOTOS`) |
+| Making steps 1–7 | Shown as drawn ink animations in the design flow | — | optional: close-ups of each step |
+
+The attached bench-and-shoji photo was used as a **style reference only** (soft daylight, low table, lots of empty space) and is not on the site.
+
+## What's demo and what's real
+
+| Real | Demo |
+| --- | --- |
+| Studio text, products, prices, sizes, burn times, contact details, shopping terms (scraped from kyorousoku.jp) | Orders, checkout and payments (no payment fields; "Place order" only writes to localStorage) |
+| Next.js app, routing, bilingual UI, store syncing across tabs | Sign-in (mock, cookie per role) |
+| Footer map (OpenStreetMap tiles) | Map pin position (approximate) |
+| Voice note (the browser's own speech recognition, ja-JP / en-US) | The studio's chat replies (one scripted reply a few seconds after sending) |
+| Reference sketch (real canvas posterization of the uploaded photo, in the browser) | Labelled "AI · Demo"; no AI model involved |
+| Weekly news fetch (Google News RSS via GitHub Actions) | Sample news until the first run; "why it matters" lines are fixed per topic |
+| | Analytics: live counters, monthly insights, sparklines are seeded pseudo-random demo data (`src/lib/ai-demo.ts`), labelled "demo data" |
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind 4, framer-motion, Leaflet, @fontsource/karla. Read `AGENTS.md` before changing framework code: this Next.js version has breaking changes, documented in `node_modules/next/dist/docs/`.
