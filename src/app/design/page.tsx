@@ -16,7 +16,7 @@ import { AIBadge, SignInPrompt } from "@/components/ui";
 import { VoiceMemo } from "@/components/voice-memo";
 import { referenceSketch } from "@/lib/ai-demo";
 import { FINISHES, MOTIFS, SHAPES, SIZES, WAXES, WHY_CARDS, flowNote, sizeBurnTime } from "@/lib/design";
-import { DESIGN_SCENES, DONE_SCENE, WHY_PHOTOS } from "@/lib/photos";
+import { DESIGN_SCENES, DONE_SCENE, WAX_PHOTOS, WHY_PHOTOS } from "@/lib/photos";
 import { mutate, uid } from "@/lib/store";
 import type { CandleDesign, DesignMode, L } from "@/lib/types";
 
@@ -24,7 +24,7 @@ const DRAFT_KEY = "nakamura-design-draft";
 const LAST = 8;
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const EMPTY: CandleDesign = { shape: "ikari", size: "4", wax: "haze", finish: "white", mode: "motif", motif: null, note: "", photo: null, sketch: null };
+const EMPTY: CandleDesign = { shape: "ikari", size: "4", customShape: "", customSize: "", wax: "haze", finish: "white", mode: "motif", motif: null, note: "", photo: null, sketch: null };
 
 type Draft = { step: number; design: CandleDesign };
 
@@ -138,8 +138,8 @@ function DesignFlow() {
     const designText =
       d.mode === "motif" ? (motif ? pick(motif.name) : t("未選択", "Not chosen")) : d.mode === "describe" ? d.note || t("（メモなし）", "(no note)") : d.photo ? t("参考写真あり", "Reference photo") : t("未選択", "Not chosen");
     return [
-      [t("形", "Shape"), shape ? pick(shape.name) : ""],
-      [t("大きさ", "Size"), size ? pick(size.name) : ""],
+      [t("形", "Shape"), d.shape === "custom" ? `${t("ご希望", "Your own")}: ${d.customShape}` : shape ? pick(shape.name) : ""],
+      [t("大きさ", "Size"), d.size === "custom" ? `${t("ご希望", "Your own")}: ${d.customSize}` : size ? pick(size.name) : ""],
       [t("蝋", "Wax"), wax ? pick(wax.name) : ""],
       [t("仕上げ", "Finish"), finish ? pick(finish.name) : ""],
       [t("絵柄", "Design"), designText],
@@ -173,7 +173,9 @@ function DesignFlow() {
   const note = !sent && scene.note ? flowNote(scene.note) : null;
   const hero = step === 0 && !sent;
   const showPreview = (step >= 2 || Boolean(sent)) && !hero;
-  const canNext = step !== 6 || (design.mode === "motif" ? Boolean(design.motif) : design.mode === "describe" ? Boolean(design.note.trim()) : Boolean(design.photo));
+  const canNext =
+    (step !== 2 || ((design.shape !== "custom" || Boolean(design.customShape.trim())) && (design.size !== "custom" || Boolean(design.customSize.trim())))) &&
+    (step !== 6 || (design.mode === "motif" ? Boolean(design.motif) : design.mode === "describe" ? Boolean(design.note.trim()) : Boolean(design.photo)));
 
   const preview = showPreview ? (
     <>
@@ -243,7 +245,7 @@ function DesignFlow() {
           <>
             <Heading step={2} sub={t("形と大きさを選んでください。写真の上のスケッチが変わります。", "Choose a shape and a size. The sketch on the bench updates as you go.")} title={t("形と大きさ", "Shape and size")} />
             <p className="choice-label">{t("形", "Shape")}</p>
-            <div className="flow-grid two">
+            <div className="flow-grid three">
               {SHAPES.map((s) => (
                 <button aria-pressed={design.shape === s.id} className="flow-choice tall" key={s.id} onClick={() => update({ shape: s.id })} type="button">
                   <strong>{pick(s.name)}</strong>
@@ -252,7 +254,7 @@ function DesignFlow() {
               ))}
             </div>
             <p className="choice-label">{t("大きさ", "Size")}</p>
-            <div className="flow-grid three">
+            <div className="flow-grid four">
               {SIZES.map((s) => (
                 <button aria-pressed={design.size === s.id} className="flow-choice" key={s.id} onClick={() => update({ size: s.id })} type="button">
                   <strong>{pick(s.name)}</strong>
@@ -260,6 +262,24 @@ function DesignFlow() {
                 </button>
               ))}
             </div>
+            {design.shape === "custom" || design.size === "custom" ? (
+              <motion.div animate={{ opacity: 1, y: 0 }} className="custom-request" initial={{ opacity: 0, y: 8 }} transition={{ duration: 0.35, ease }}>
+                <p className="choice-label">{t("職人へのご相談", "Your request to the maker")}</p>
+                {design.shape === "custom" ? (
+                  <label className="flow-field">
+                    {t("どんな形ですか？", "Describe your shape")}
+                    <textarea className="flow-textarea" onChange={(e) => update({ customShape: e.target.value })} placeholder={t("例：細長い六角形、上がすこし広がる形", "e.g. a slim hexagonal candle that widens a little at the top")} value={design.customShape} />
+                  </label>
+                ) : null}
+                {design.size === "custom" ? (
+                  <label className="flow-field">
+                    {t("どのくらいの大きさですか？", "Describe the size you need")}
+                    <input className="flow-input" onChange={(e) => update({ customSize: e.target.value })} placeholder={t("例：30匁くらい、高さ25cmほど", "e.g. about 30 monme, or 25 cm tall")} value={design.customSize} />
+                  </label>
+                ) : null}
+                <p className="flow-fine">{t("150匁以上の碇型・棒型は特注（受注生産）でお作りしています。スケッチは点線で表示し、実際の形は職人がご相談のうえ決めます。", "Ikari-gata and bo-gata candles of 150 monme and above are made to order. The sketch shows a dashed outline; the maker will settle the real shape with you.")}</p>
+              </motion.div>
+            ) : null}
             <MobileNote note={note} />
           </>
         );
@@ -267,12 +287,21 @@ function DesignFlow() {
         return (
           <>
             <Heading step={3} sub={t("和ろうそくは植物の蝋でつくります。", "Japanese candles are made from plant wax.")} title={t("蝋を選ぶ", "Choose the wax")} />
-            <div className="flow-grid">
-              {WAXES.map((w) => (
-                <button aria-pressed={design.wax === w.id} className="flow-choice tall wide" key={w.id} onClick={() => update({ wax: w.id })} type="button">
-                  <strong>{pick(w.name)}</strong>
-                  <small>{pick(w.hint)}</small>
-                </button>
+            <div className="wax-grid">
+              {WAXES.map((w, i) => (
+                <motion.div animate={{ opacity: 1, y: 0 }} className="wax-card" initial={{ opacity: 0, y: 12 }} key={w.id} transition={{ delay: 0.08 * i, duration: 0.45, ease }}>
+                  <button aria-pressed={design.wax === w.id} className="wax-choice" onClick={() => update({ wax: w.id })} type="button">
+                    <span className="wax-photo">
+                      <Image alt={pick(w.name)} fill sizes="(max-width: 900px) 34vw, 200px" src={WAX_PHOTOS[w.id].src} style={{ objectPosition: WAX_PHOTOS[w.id].focus }} />
+                      <span aria-hidden="true" className="wax-check">✓</span>
+                    </span>
+                    <span className="wax-text">
+                      <strong>{pick(w.name)}</strong>
+                      <small>{pick(w.hint)}</small>
+                    </span>
+                  </button>
+                  <a className="wax-credit" href={WAX_PHOTOS[w.id].source} rel="noreferrer" target="_blank">{t("写真", "Photo")}: {WAX_PHOTOS[w.id].credit}</a>
+                </motion.div>
               ))}
             </div>
             <MobileNote note={note} />

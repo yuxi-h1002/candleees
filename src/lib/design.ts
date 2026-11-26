@@ -9,12 +9,14 @@ import type { CandleShape, CandleSize, Finish, L, Motif, Wax } from "@/lib/types
 export const SHAPES: { id: CandleShape; name: L; hint: L }[] = [
   { id: "bou", name: { ja: "棒型", en: "Straight (bō-gata, 棒型)" }, hint: { ja: "まっすぐな形。櫨蝋100%でつくります。", en: "An even, straight body. Made of 100% haze-rō." } },
   { id: "ikari", name: { ja: "碇型", en: "Flared (ikari-gata, 碇型)" }, hint: { ja: "上が広がった、錨のような形。", en: "Wide at the shoulder, like an anchor." } },
+  { id: "custom", name: { ja: "自分の形を相談する", en: "Request your own shape" }, hint: { ja: "思い描く形を言葉で伝えてください。", en: "Describe the shape you have in mind." } },
 ];
 
 export const SIZES: { id: CandleSize; name: L; hint: L }[] = [
   { id: "2", name: { ja: "2匁", en: "2 monme" }, hint: { ja: "小さな一本", en: "Small" } },
   { id: "4", name: { ja: "4匁", en: "4 monme" }, hint: { ja: "ちょうどよい大きさ", en: "Medium" } },
   { id: "15", name: { ja: "15匁以上", en: "15 monme +" }, hint: { ja: "大きな絵ろうそく", en: "Large" } },
+  { id: "custom", name: { ja: "サイズを相談する", en: "Your own size" }, hint: { ja: "150匁以上も特注で", en: "Up to 150 monme + by order" } },
 ];
 
 export const WAXES: { id: Wax; name: L; hint: L }[] = [
@@ -60,6 +62,7 @@ export const WHY_CARDS: { id: "wax" | "wick" | "smoke"; title: L; body: L }[] = 
 ];
 
 export function sizeBurnTime(size: CandleSize) {
+  if (size === "custom") return null;
   const row = BURN_TIMES.find((b) => b.shape.ja === "碇型" && b.monme === Number(size));
   return row ? { ja: `燃焼 ${row.burnTime.ja}`, en: `Burns ${row.burnTime.en.toLowerCase()}` } : null;
 }

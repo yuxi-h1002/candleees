@@ -2,7 +2,7 @@ import { PRODUCTS } from "@/lib/products";
 import type { CandleDesign, Store } from "@/lib/types";
 
 /** Bump when the store shape changes: old localStorage data is then replaced with a fresh seed. */
-export const STORE_VERSION = 3;
+export const STORE_VERSION = 4;
 
 const daysAgo = (n: number, hour = 10) => {
   const d = new Date();
@@ -14,6 +14,8 @@ const daysAgo = (n: number, hour = 10) => {
 const design = (over: Partial<CandleDesign>): CandleDesign => ({
   shape: "ikari",
   size: "4",
+  customShape: "",
+  customSize: "",
   wax: "haze",
   finish: "white",
   mode: "motif",

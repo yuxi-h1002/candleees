@@ -82,7 +82,7 @@ Pulls Google News RSS for 「京都 伝統工芸」, 「和蝋燭」, "candle tr
 
 ## Photos and image slots
 
-Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) runs before `npm run dev` and `npm run build`: it caps and re-encodes images, writes blur placeholders and pre-encodes AVIF variants into `public/_img/`. **Drop a new photo into `public/images/`, point the slot at it in `src/lib/photos.ts`, and it's sized automatically.** Any slot without a photo renders a plain stone (#f1ede7) block in the right aspect ratio with a small uppercase label; products without a photo show the same block with the product name. No stock or AI-generated images are used.
+Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) runs before `npm run dev` and `npm run build`: it caps and re-encodes images, writes blur placeholders and pre-encodes AVIF variants into `public/_img/`. **Drop a new photo into `public/images/`, point the slot at it in `src/lib/photos.ts`, and it's sized automatically.** Any slot without a photo renders a plain stone (#f1ede7) block in the right aspect ratio with a small uppercase label; products without a photo show the same block with the product name. No stock or AI-generated images are used (the three wax photos are credited Wikimedia Commons images, listed below).
 
 | Slot | Where | Photo | |
 | --- | --- | --- | --- |
@@ -111,6 +111,16 @@ Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) ru
 | 7 Finishing | `flame-closeup-wick.jpg` | — |
 | 8 Send | `hand-held-candle-iron-holder.jpg` | — |
 | Sent | `lighting-candle-holder.webp` | — |
+
+**Wax photos** (step 3, `WAX_PHOTOS` in `src/lib/photos.ts`) are the only photos not from the studio. They come from Wikimedia Commons under free licences, and each card shows its credit:
+
+| Wax | File | Credit · licence |
+| --- | --- | --- |
+| Haze-rō | `wax-haze-berries.jpg` | [harum.koh](https://commons.wikimedia.org/wiki/File:Japanese_Wax_Tree_(Toxicodendron_succedaneum)_(22216768856).jpg) · CC BY-SA 2.0 |
+| Nuka-rō (rice bran) | `wax-rice-bran.jpg` | [Palagiri](https://commons.wikimedia.org/wiki/File:Rice_bran.jpg) · CC BY-SA 3.0 |
+| Palm | `wax-palm-fruit.jpg` | [Officialbernard1](https://commons.wikimedia.org/wiki/File:Oil_Palm_Fruit_Bunch.jpg) · CC BY 4.0 |
+
+Swap them for the studio's own photos of each wax when available.
 
 Still missing for the flow: a photo of the **wooden molds** (step 4) and of the **painter at work** (step 6). Set `src: null` on a scene to show a labelled stone block instead.
 

@@ -5,8 +5,8 @@ import { useId } from "react";
 import { MotifArt } from "@/components/design/motifs";
 import type { CandleDesign } from "@/lib/types";
 
-const HEIGHT: Record<CandleDesign["size"], number> = { "2": 112, "4": 152, "15": 214 };
-const HALF_W: Record<CandleDesign["size"], number> = { "2": 19, "4": 24, "15": 34 };
+const HEIGHT: Record<CandleDesign["size"], number> = { "2": 112, "4": 152, "15": 214, custom: 182 };
+const HALF_W: Record<CandleDesign["size"], number> = { "2": 19, "4": 24, "15": 34, custom: 29 };
 const BASE = 288;
 const CX = 100;
 
@@ -17,7 +17,8 @@ const CX = 100;
  */
 function bodyPath(shape: CandleDesign["shape"], top: number, h: number, w: number) {
   const bottom = BASE;
-  const bou = shape === "bou";
+  // a requested shape is sketched as a straight body with a dashed outline (the studio will draw the real one)
+  const bou = shape !== "ikari";
   const wt = bou ? w : w * 1.32;
   const ww = bou ? w * 0.93 : w * 0.74;
   const wb = bou ? w * 0.86 : w * 0.92;
@@ -66,6 +67,7 @@ export function CandlePreview({ design, thickness = 1, showFinish = true, showDe
   const topHalf = design.shape === "ikari" ? w * 1.32 : w;
   const vermilion = showFinish && design.finish === "vermilion";
   const box = { x: CX - topHalf, y: top + h * 0.14, w: topHalf * 2, h: h * 0.72 };
+  const requested = design.shape === "custom" || design.size === "custom";
 
   return (
     <figure className={`candle-preview ${className}`}>
@@ -108,7 +110,8 @@ export function CandlePreview({ design, thickness = 1, showFinish = true, showDe
         ) : null}
 
         {/* outline on top of fills */}
-        <motion.path animate={{ d }} className="cp-line" d={d} fill="none" initial={false} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
+        <motion.path animate={{ d }} className="cp-line" d={d} fill="none" initial={false} strokeDasharray={requested ? "5 4" : undefined} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }} />
+        {requested ? <text className="cp-ask" textAnchor="middle" x={CX} y={top + h * 0.5}>?</text> : null}
         <ellipse className="cp-line" cx={CX} cy={top} fill="none" rx={topHalf} ry={Math.max(2.5, topHalf * 0.16)} />
 
         {/* untrimmed ends: ragged wax at the top and foot, cut off in step 7 */}

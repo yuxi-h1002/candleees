@@ -1536,3 +1536,34 @@ button.secondary.plain, .button.secondary.plain { border-color: var(--button-ink
 @media (prefers-reduced-motion: reduce) {
   .scene-img, .scene-grain { animation: none; }
 }
+/* step 2: own shape / size */
+.flow .flow-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.custom-request { margin-top: 8px; }
+.custom-request .flow-field { margin-bottom: 14px; }
+.custom-request .flow-textarea { min-height: 96px; }
+.cp-ask { fill: var(--muted-2); font-family: var(--font); font-size: 22px; font-weight: 300; }
+@media (max-width: 1100px) { .flow .flow-grid.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* step 3: wax as photo cards */
+.wax-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.wax-card { display: grid; align-content: start; gap: 6px; min-width: 0; }
+button.wax-choice { display: grid; min-height: 0; align-content: start; justify-items: stretch; gap: 0; overflow: hidden; border: 1px solid #d7d7d3; border-radius: var(--radius); background: #fff; color: var(--foreground); padding: 0; font-weight: 400; letter-spacing: 0; text-align: left; text-transform: none; transition: border-color 160ms ease, box-shadow 200ms ease, transform 160ms ease; }
+button.wax-choice:hover:not(:disabled) { border-color: var(--foreground); opacity: 1; }
+button.wax-choice:active { transform: scale(0.985); }
+.wax-photo { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }
+.wax-photo img { object-fit: cover; transition: transform 900ms var(--ease), filter 300ms ease; }
+.wax-choice:hover .wax-photo img { transform: scale(1.05); }
+.wax-check { position: absolute; top: 8px; right: 8px; display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #fff; color: var(--foreground); font-size: 0.72rem; opacity: 0; transform: scale(0.7); transition: opacity 200ms ease, transform 200ms var(--ease); }
+.wax-text { display: grid; gap: 4px; padding: 12px 12px 14px; }
+.wax-text strong { font-size: 0.92rem; font-weight: 600; line-height: 1.35; }
+.wax-text small { color: var(--muted); font-size: 0.78rem; line-height: 1.5; }
+button.wax-choice[aria-pressed="true"] { border-color: var(--button-ink); background: var(--button-ink); color: #fff; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12); }
+button.wax-choice[aria-pressed="true"] .wax-text small { color: rgba(255, 255, 255, 0.72); }
+button.wax-choice[aria-pressed="true"] .wax-check { opacity: 1; transform: none; }
+.wax-credit { color: var(--muted-2); font-size: 0.6rem; letter-spacing: 0.04em; overflow-wrap: anywhere; }
+.wax-credit:hover { color: var(--foreground); text-decoration: underline; }
+@media (max-width: 1100px) {
+  .wax-grid { grid-template-columns: 1fr; }
+  button.wax-choice { grid-template-columns: 112px minmax(0, 1fr); }
+  .wax-photo { aspect-ratio: auto; min-height: 112px; }
+  .wax-text { align-content: center; }
+}

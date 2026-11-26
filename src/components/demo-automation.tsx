@@ -8,6 +8,12 @@ import type { CandleDesign } from "@/lib/types";
 
 /** The scripted first reply from the studio, chosen from the customer's design (a question about size or colour). */
 export function scriptedReply(design: CandleDesign, lang: "ja" | "en") {
+  if (design.shape === "custom" || design.size === "custom") {
+    const what = design.shape === "custom" ? design.customShape : design.customSize;
+    return lang === "ja"
+      ? `ご相談ありがとうございます。「${what}」、拝見しました。特注でお作りできるか、型や工程を確認してお返事します。だいたいの本数とご希望の時期を教えていただけますか？`
+      : `Thank you for your request. We've read your description ("${what}"). We'll check whether we can make it to order and which molds it needs. Roughly how many candles would you like, and by when?`;
+  }
   const size = { "2": "2匁", "4": "4匁", "15": "15匁" }[design.size];
   const sizeEn = `${design.size} monme`;
   if (design.mode === "photo" && design.size === "15") {

@@ -23,8 +23,8 @@ export default function CustomRequest() {
   const d = order.design;
 
   const rows: [string, string][] = [
-    [t("形", "Shape"), pick(SHAPES.find((x) => x.id === d.shape)?.name)],
-    [t("大きさ", "Size"), pick(SIZES.find((x) => x.id === d.size)?.name)],
+    [t("形", "Shape"), d.shape === "custom" ? `${t("お客様の希望", "Requested")}: ${d.customShape || "—"}` : pick(SHAPES.find((x) => x.id === d.shape)?.name)],
+    [t("大きさ", "Size"), d.size === "custom" ? `${t("お客様の希望", "Requested")}: ${d.customSize || "—"}` : pick(SIZES.find((x) => x.id === d.size)?.name)],
     [t("蝋", "Wax"), pick(WAXES.find((x) => x.id === d.wax)?.name)],
     [t("仕上げ", "Finish"), pick(FINISHES.find((x) => x.id === d.finish)?.name)],
     [t("絵柄の伝え方", "Design brief"), d.mode === "motif" ? `${t("柄", "Motif")}: ${pick(MOTIFS.find((m) => m.id === d.motif)?.name) || "—"}` : d.mode === "describe" ? t("言葉・音声メモ", "Typed or spoken note") : t("参考写真", "Reference photo")],

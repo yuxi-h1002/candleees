@@ -14,8 +14,9 @@ export type PrototypeUser = {
 
 // ---------- design your own ----------
 
-export type CandleShape = "bou" | "ikari";
-export type CandleSize = "2" | "4" | "15";
+/** "custom" = the customer describes their own shape or size for the studio. */
+export type CandleShape = "bou" | "ikari" | "custom";
+export type CandleSize = "2" | "4" | "15" | "custom";
 export type Wax = "haze" | "rice" | "palm";
 export type Finish = "white" | "vermilion";
 export type DesignMode = "motif" | "describe" | "photo";
@@ -24,6 +25,10 @@ export type Motif = "plum" | "camellia" | "crane" | "maple" | "snow" | "lines";
 export type CandleDesign = {
   shape: CandleShape;
   size: CandleSize;
+  /** The customer's own shape request (when shape is "custom"). */
+  customShape: string;
+  /** The customer's own size request (when size is "custom"). */
+  customSize: string;
   wax: Wax;
   finish: Finish;
   mode: DesignMode;

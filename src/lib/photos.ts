@@ -81,3 +81,28 @@ export const WHY_PHOTOS: Record<"wax" | "wick" | "smoke", string> = {
   wick: "/images/wick-tray.jpg",
   smoke: "/images/flame-closeup-wick.jpg",
 };
+
+/**
+ * Wax choice photos (design step 3). These three come from Wikimedia Commons under free licences
+ * and must keep their credit line; replace with the studio's own photos when available.
+ */
+export const WAX_PHOTOS: Record<"haze" | "rice" | "palm", { src: string; focus?: string; credit: string; source: string }> = {
+  haze: {
+    src: "/images/wax-haze-berries.jpg",
+    focus: "45% 40%",
+    credit: "harum.koh · CC BY-SA 2.0",
+    source: "https://commons.wikimedia.org/wiki/File:Japanese_Wax_Tree_(Toxicodendron_succedaneum)_(22216768856).jpg",
+  },
+  rice: {
+    src: "/images/wax-rice-bran.jpg",
+    focus: "center 55%",
+    credit: "Palagiri · CC BY-SA 3.0",
+    source: "https://commons.wikimedia.org/wiki/File:Rice_bran.jpg",
+  },
+  palm: {
+    src: "/images/wax-palm-fruit.jpg",
+    focus: "center 45%",
+    credit: "Officialbernard1 · CC BY 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:Oil_Palm_Fruit_Bunch.jpg",
+  },
+};
