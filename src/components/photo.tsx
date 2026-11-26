@@ -18,7 +18,7 @@ export function SlotPhoto({ slot, ratio, sizes = "100vw", priority = false, posi
   );
 }
 
-export function ProductPhoto({ product, ratio = "4 / 5", sizes = "(max-width: 700px) 50vw, 25vw", priority = false }: { product: Pick<Product, "id" | "name">; ratio?: string; sizes?: string; priority?: boolean }) {
+export function ProductPhoto({ product, ratio = "1 / 1", sizes = "(max-width: 700px) 50vw, 25vw", priority = false }: { product: Pick<Product, "id" | "name">; ratio?: string; sizes?: string; priority?: boolean }) {
   const { pick } = useLang();
   const src = PRODUCT_PHOTOS[product.id];
   if (!src) return <PhotoSlot label={pick(product.name)} ratio={ratio} />;

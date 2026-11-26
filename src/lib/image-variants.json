@@ -5,6 +5,22 @@
     640,
     828
   ],
+  "/images/finish-colours-museum.jpg": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440
+  ],
+  "/images/finish-vermilion-candle.jpg": [
+    256,
+    384,
+    640,
+    828,
+    1080,
+    1440
+  ],
   "/images/flame-closeup-wick.jpg": [
     256,
     384,
@@ -52,6 +68,481 @@
     1920
   ],
   "/images/painted-candles-tray.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-1-5-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-10-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-100-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-15-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-20-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-3-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-30-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-4-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-5-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/bo-gata-50-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/candle-snuffer.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/cup-candles-rice-bran-7.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/disney-princess-candle-holder.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/framed-disney-princess.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/framed-fantasia.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/framed-mickey-and-friends.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/haze-wax-hand-cream.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-black-iron.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-brass-round.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-brass-small-round.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-kiyomizu-blue.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-kiyomizu-sakura.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-kyo-yaki.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/holder-rattan-handle.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-10-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-100-monme-fujin-raijin.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-100-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-15-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-2-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-20-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-3-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-30-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-4-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-5-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/ikari-gata-50-monme.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/japanese-candle-trial-set.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/kiri-box-1-5-monme-15.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/kiri-box-1-5-monme-28.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/kiri-box-1-5-monme-56.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/kiri-box-3-monme-20.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/kiri-box-3-monme-40.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/kiri-box-3-monme-6.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/mickey-icon-candles.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/mickey-openwork-holder.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-ayame.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-hagi.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-hasu.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-kikyo.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-kogiku.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-mizuhiki.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-nanohana.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-nanten.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-sakura-ha.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-sakura-ro.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-shidare-zakura.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-susuki.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-15-monme-ume.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-five-kiri-box.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-five-kyoto-flowers.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-five-seasons-karakusa-jizo.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-pair.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-single.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-takara-zukushi.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-2-monme-western-flowers.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-ajisai.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-ayame.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-fuji.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-hagi.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-hasu.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-kikyo.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-kogiku.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-mizuhiki.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-momiji.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-nanohana.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-nanten.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-pair-kiri-box.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-sakura.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-shidare-zakura.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-susuki.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-tsubaki.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/painted-4-monme-ume.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/scented-2-monme-pair.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/scented-2-monme-single.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/scented-4-monme-little-creatures.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/scented-4-monme-new-year.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/scented-4-monme-plump-animals.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/sukiya-candles-large.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/sukiya-candles-small.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/teshoku-hand-forged.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/wick-trimmer-mini.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/wick-trimmer-small.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/wick-trimmer-tweezers.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/wick-trimmer-two-handed.jpg": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/yamae-candles-box-of-30.png": [
+    256,
+    384,
+    640
+  ],
+  "/images/products/yuragi-holder-and-candle-set.jpg": [
     256,
     384,
     640

@@ -39,7 +39,7 @@ If `SITE_PASSWORD` is missing, a deployed site refuses all requests (503) rather
 
 | Area | Routes | Language |
 | --- | --- | --- |
-| **Home**: hero, the maker, philosophy, what makes 和蝋燭 different, Shop / Design choices | `/` | EN default (JP toggle) |
+| **Home**: hero, the maker, philosophy, what makes 和蝋燭 different (nav: Home · Shop · Design your own), Shop / Design choices | `/` | EN default (JP toggle) |
 | **Shop**: 95 products, category filters, toolbar count; product page with Add to cart (sign-in prompt, then back to the product) | `/shop`, `/shop/[id]` | EN default |
 | **Design your own**: 9 screens (welcome → why → shape & size → wax → molding → hand layering → design → finishing → send), live ink-line candle preview, "From the workshop" notes from /flow and /about | `/design` | EN default |
 | **Account**: Cart, Orders (shop + custom, with status pills), Messages (one chat per custom order) | `/account?tab=cart\|orders\|messages`, `/checkout` | EN default |
@@ -84,7 +84,9 @@ Pulls Google News RSS for 「京都 伝統工芸」, 「和蝋燭」, "candle tr
 
 ## Photos and image slots
 
-Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) runs before `npm run dev` and `npm run build`: it caps and re-encodes images, writes blur placeholders and pre-encodes AVIF variants into `public/_img/`. **Drop a new photo into `public/images/`, point the slot at it in `src/lib/photos.ts`, and it's sized automatically.** Any slot without a photo renders a plain stone (#f1ede7) block in the right aspect ratio with a small uppercase label; products without a photo show the same block with the product name. No stock or AI-generated images are used (the three wax photos are credited Wikimedia Commons images, listed below).
+Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) runs before `npm run dev` and `npm run build`: it caps and re-encodes images, writes blur placeholders and pre-encodes AVIF variants into `public/_img/`. **Drop a new photo into `public/images/`, point the slot at it in `src/lib/photos.ts`, and it's sized automatically.** Any slot without a photo renders a plain stone (#f1ede7) block in the right aspect ratio with a small uppercase label; products without a photo show the same block with the product name. No stock or AI-generated images are used. The exceptions are credited Wikimedia Commons photos for the wax and finish steps (listed below), and the product photos, which come from the studio's own shop.
+
+**Product photos.** The original brief said not to take images from kyorousoku.jp; at the client's later request, each product's own photo is now downloaded from the studio's online shop by `npm run fetch:product-images` (`scripts/fetch-product-images.mjs`, one request every ~0.5 s, skips files it already has) into `public/images/products/<product-id>.jpg|png`, mapped in `src/lib/product-images.json`.
 
 | Slot | Where | Photo | |
 | --- | --- | --- | --- |
@@ -94,10 +96,7 @@ Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) ru
 | `homeAbout` | Home · what makes 和蝋燭 different | `flame-closeup-wick.jpg` (swaying flame and hollow wick) | ✓ |
 | `homeShop` | Home · "Shop our candles" | `painted-candles-tray.jpg` (only 400px wide; a larger version would help) | ✓ |
 | `homeDesign` | Home · "Design your own" | `gift-box-painted-candles.jpg` | ✓ |
-| Product · `teshoku-hand-forged` | Hand-forged teshoku | `hand-held-candle-iron-holder.jpg` | ✓ |
-| Product · `ikari-gata-15-monme` | Ikari-gata candle | `single-candle-cedar-shelf.jpg` (representative) | ✓ |
-| Product · `painted-2-monme-western-flowers` | Painted 2 monme, Western flowers set | `gift-box-painted-candles.jpg` | ✓ |
-| Products · the other 92 | Shop grid and product pages | — | **missing**: one photo per product (add to `PRODUCT_PHOTOS`) |
+| Products · all 95 | Shop grid and product pages | each product's own photo from the studio's online shop, in `public/images/products/` (see below) | ✓ |
 
 **Design flow studio scenes** (`DESIGN_SCENES` in `src/lib/photos.ts`): each step of `/design` stands in the workshop. The photo fills the left half (a top band on phones), crossfades between steps and drifts slowly. The "From the workshop" note sits on it, and the live candle sketch is pinned on top like a work card.
 
@@ -108,7 +107,7 @@ Photos live in `public/images/`. `scripts/optimize-assets.mjs` (from kobo v2) ru
 | 2 Shape and size | `single-candle-cedar-shelf.jpg` | — |
 | 3 Wax | `ladle-melted-wax.webp` | `wicks-on-skewers.webp` |
 | 4 Molding | `wick-tray.jpg` (drawn molding animation in the panel) | — |
-| 5 Hand layering | `hand-layering-wax.webp` | — |
+| 5 Hand layering | `hand-layering-wax.webp` (finish cards: `single-candle-cedar-shelf.jpg`, `finish-vermilion-candle.jpg` · サフィル, CC BY-SA 4.0) | `finish-colours-museum.jpg` · Daderot, CC0 |
 | 6 Your design | `gift-box-painted-candles.jpg` | `painted-candles-tray.jpg` |
 | 7 Finishing | `flame-closeup-wick.jpg` | — |
 | 8 Send | `hand-held-candle-iron-holder.jpg` | — |

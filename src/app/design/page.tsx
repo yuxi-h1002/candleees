@@ -16,7 +16,7 @@ import { AIBadge, SignInPrompt } from "@/components/ui";
 import { VoiceMemo } from "@/components/voice-memo";
 import { referenceSketch } from "@/lib/ai-demo";
 import { FINISHES, MOTIFS, SHAPES, SIZES, WAXES, WHY_CARDS, flowNote, sizeBurnTime } from "@/lib/design";
-import { DESIGN_SCENES, DONE_SCENE, WAX_PHOTOS, WHY_PHOTOS } from "@/lib/photos";
+import { DESIGN_SCENES, DONE_SCENE, FINISH_PHOTOS, WAX_PHOTOS, WHY_PHOTOS } from "@/lib/photos";
 import { mutate, uid } from "@/lib/store";
 import type { CandleDesign, DesignMode, L } from "@/lib/types";
 
@@ -190,7 +190,7 @@ function DesignFlow() {
         thickness={step === 5 && !sent ? thickness : step > 5 || sent ? 1 : 0.82}
       />
       <p className="scene-preview-label">
-        {step >= 5 && design.finish === "vermilion" ? t("朱は斜線で表示", "Vermilion shown as hatching") : t("あなたのろうそく", "Your candle")}
+        {step >= 5 && design.finish === "vermilion" ? t("朱の仕上げ", "Vermilion finish") : t("あなたのろうそく", "Your candle")}
       </p>
     </>
   ) : null;
@@ -311,7 +311,7 @@ function DesignFlow() {
         return (
           <>
             <Heading step={4} sub={t("見ているだけで大丈夫です。タップすると次の場面に進みます。", "Just watch, or tap to move through it.")} title={t("型に流す", "Molding")} />
-            <MoldingSequence />
+            <MoldingSequence shape={design.shape} />
             <MobileNote note={note} />
           </>
         );
@@ -319,12 +319,25 @@ function DesignFlow() {
         return (
           <>
             <Heading step={5} sub={t("仕上げの色を選んでください。職人が一層ずつ手で塗り重ねます。", "Choose the finish. Watch the candle thicken, one hand-rubbed layer at a time.")} title={t("清浄生掛け（手で塗り重ねる）", "Hand layering (清浄生掛け)")} />
-            <div className="flow-grid two">
-              {FINISHES.map((f) => (
-                <button aria-pressed={design.finish === f.id} className="flow-choice tall" key={f.id} onClick={() => update({ finish: f.id })} type="button">
-                  <strong>{pick(f.name)}</strong>
-                  <small>{pick(f.hint)}</small>
-                </button>
+            <div className="wax-grid two">
+              {FINISHES.map((f, i) => (
+                <motion.div animate={{ opacity: 1, y: 0 }} className="wax-card" initial={{ opacity: 0, y: 12 }} key={f.id} transition={{ delay: 0.08 * i, duration: 0.45, ease }}>
+                  <button aria-pressed={design.finish === f.id} className="wax-choice" onClick={() => update({ finish: f.id })} type="button">
+                    <span className="wax-photo">
+                      <Image alt={pick(f.name)} fill sizes="(max-width: 900px) 34vw, 260px" src={FINISH_PHOTOS[f.id].src} style={{ objectPosition: FINISH_PHOTOS[f.id].focus }} />
+                      <span aria-hidden="true" className="wax-check">✓</span>
+                    </span>
+                    <span className="wax-text">
+                      <strong><span aria-hidden="true" className="swatch" style={{ background: f.swatch }} />{pick(f.name)}</strong>
+                      <small>{pick(f.hint)}</small>
+                    </span>
+                  </button>
+                  {FINISH_PHOTOS[f.id].credit ? (
+                    <a className="wax-credit" href={FINISH_PHOTOS[f.id].source} rel="noreferrer" target="_blank">{t("写真", "Photo")}: {FINISH_PHOTOS[f.id].credit}</a>
+                  ) : (
+                    <span className="wax-credit">{t("写真：京蝋燭なかむら", "Photo: Kyo-rousoku Nakamura")}</span>
+                  )}
+                </motion.div>
               ))}
             </div>
             <p aria-live="polite" className="layer-count">{t(`${layer} 層目`, `Layer ${layer}`)}<span style={{ width: `${(layer / 6) * 100}%` }} /></p>
@@ -462,7 +475,7 @@ function DesignFlow() {
           next="/design?send=1"
           onClose={() => setPrompt(false)}
           open={prompt}
-          reason={t("デザインを送るにはログインしてください。デザインはこのまま保存されます。", "Sign in to send your design. It's saved and will be waiting for you.")}
+          reason={t("ログインして送信してください。デザインは保存済みです。", "Sign in to send your design. It's saved.")}
         />
       </main>
     </MotionConfig>

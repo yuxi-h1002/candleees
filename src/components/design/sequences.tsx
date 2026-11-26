@@ -3,81 +3,199 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { useLang } from "@/components/lang-provider";
-import type { L } from "@/lib/types";
+import type { CandleShape, L } from "@/lib/types";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-/** Wooden mold drawn in ink: two halves with a candle-shaped cavity. */
-function Mold({ open = false }: { open?: boolean }) {
+type Shape = CandleShape;
+
+/** Cavity / candle outline in the 200×220 scene, centred on x=100, from y=72 to y=168. */
+function cavity(shape: Shape, top = 72, bottom = 168) {
+  const h = bottom - top;
+  const [wt, ww, wb] = shape === "ikari" ? [15, 8, 9] : [11, 10.5, 10];
+  const ym = top + h * 0.62;
+  return `M${100 - wt} ${top}H${100 + wt}C${100 + wt - 0.3} ${top + h * 0.1} ${100 + ww + 1} ${top + h * 0.42} ${100 + ww} ${ym}C${100 + ww} ${top + h * 0.82} ${100 + wb} ${bottom - h * 0.06} ${100 + wb} ${bottom}H${100 - wb}C${100 - wb} ${bottom - h * 0.06} ${100 - ww} ${top + h * 0.82} ${100 - ww} ${ym}C${100 - ww - 1} ${top + h * 0.42} ${100 - wt + 0.3} ${top + h * 0.1} ${100 - wt} ${top}Z`;
+}
+
+/** Shared paints: hinoki wood, the carved recess, copper, molten and set wax, water. */
+function Paints() {
+  return (
+    <defs>
+      <linearGradient id="sq-wood" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#b98c58" />
+        <stop offset="0.35" stopColor="#e1c393" />
+        <stop offset="0.7" stopColor="#d2ad78" />
+        <stop offset="1" stopColor="#a87c4a" />
+      </linearGradient>
+      <linearGradient id="sq-recess" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#5e4126" />
+        <stop offset="0.5" stopColor="#8a6440" />
+        <stop offset="1" stopColor="#4f361f" />
+      </linearGradient>
+      <linearGradient id="sq-band" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#4a3f38" />
+        <stop offset="1" stopColor="#15110f" />
+      </linearGradient>
+      <linearGradient id="sq-copper" x1="0" x2="1" y1="0" y2="1">
+        <stop offset="0" stopColor="#e3a06b" />
+        <stop offset="0.5" stopColor="#b8703f" />
+        <stop offset="1" stopColor="#7d4524" />
+      </linearGradient>
+      <linearGradient id="sq-molten" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#c98f2e" />
+        <stop offset="0.4" stopColor="#f2cf74" />
+        <stop offset="1" stopColor="#c48a2a" />
+      </linearGradient>
+      <linearGradient id="sq-wax" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stopColor="#c2ad86" />
+        <stop offset="0.12" stopColor="#dccba8" />
+        <stop offset="0.34" stopColor="#fffaf0" />
+        <stop offset="0.66" stopColor="#f3e8cf" />
+        <stop offset="0.9" stopColor="#dccba8" />
+        <stop offset="1" stopColor="#c2ad86" />
+      </linearGradient>
+      <linearGradient id="sq-water" x1="0" x2="0" y1="0" y2="1">
+        <stop offset="0" stopColor="#bcd0d6" stopOpacity="0.85" />
+        <stop offset="1" stopColor="#7f9ea8" stopOpacity="0.9" />
+      </linearGradient>
+      <radialGradient cx="0.5" cy="0.5" id="sq-floor" r="0.5">
+        <stop offset="0" stopColor="#2a2018" stopOpacity="0.22" />
+        <stop offset="1" stopColor="#2a2018" stopOpacity="0" />
+      </radialGradient>
+    </defs>
+  );
+}
+
+/** One half of the hinoki mold, with its carved half-cavity, grain and a dark binding band. */
+function MoldHalf({ side, shape }: { side: "l" | "r"; shape: Shape }) {
+  const x = side === "l" ? 62 : 100;
   return (
     <g>
-      <motion.g animate={{ x: open ? -16 : 0 }} transition={{ duration: 0.8, ease }}>
-        <rect className="cp-line" fill="#fff" height="120" width="40" x="60" y="60" />
-        <path className="cp-thin" d="M100 70c-8 0-14 6-14 14v70c0 10 6 16 14 16" />
-        {[76, 96, 116, 136, 156].map((y) => <path className="cp-hair" d={`M64 ${y}h18`} key={y} />)}
+      <rect fill="url(#sq-wood)" height="116" rx="2" width="38" x={x} y="62" />
+      {[0.2, 0.45, 0.7].map((f, n) => (
+        <path d={`M${x + 38 * f} 64c${n % 2 ? 2 : -2} 30 ${n % 2 ? -2 : 2} 70 0 112`} fill="none" key={f} stroke="#8a6238" strokeOpacity="0.28" strokeWidth="0.7" />
+      ))}
+      <clipPath id={`sq-half-${side}`}>
+        <rect height="120" width="38" x={x} y="60" />
+      </clipPath>
+      <path clipPath={`url(#sq-half-${side})`} d={cavity(shape)} fill="url(#sq-recess)" />
+      <rect fill="url(#sq-band)" height="5" width="38" x={x} y="74" />
+      <rect fill="url(#sq-band)" height="5" width="38" x={x} y="160" />
+      <rect fill="none" height="116" rx="2" stroke="#5a3e22" strokeOpacity="0.5" strokeWidth="0.8" width="38" x={x} y="62" />
+    </g>
+  );
+}
+
+function Mold({ open = false, shape }: { open?: boolean; shape: Shape }) {
+  return (
+    <g>
+      <ellipse cx="100" cy="182" fill="url(#sq-floor)" rx={open ? 70 : 56} ry="6" />
+      <motion.g animate={{ x: open ? -20 : 0 }} transition={{ duration: 0.8, ease }}>
+        <MoldHalf shape={shape} side="l" />
       </motion.g>
-      <motion.g animate={{ x: open ? 16 : 0 }} transition={{ duration: 0.8, ease }}>
-        <rect className="cp-line" fill="#fff" height="120" width="40" x="100" y="60" />
-        <path className="cp-thin" d="M100 70c8 0 14 6 14 14v70c0 10-6 16-14 16" />
-        {[76, 96, 116, 136, 156].map((y) => <path className="cp-hair" d={`M118 ${y}h18`} key={y} />)}
+      <motion.g animate={{ x: open ? 20 : 0 }} transition={{ duration: 0.8, ease }}>
+        <MoldHalf shape={shape} side="r" />
       </motion.g>
     </g>
   );
 }
 
-function WarmScene() {
+function WarmScene({ shape }: { shape: Shape }) {
   return (
     <g>
-      {/* tub of hot water */}
-      <path className="cp-line" d="M30 120h140l-10 80H40Z" fill="#fff" />
-      <motion.path animate={{ d: ["M34 130q16-6 33 0t33 0 33 0 33 0", "M34 130q16 6 33 0t33 0 33 0 33 0", "M34 130q16-6 33 0t33 0 33 0 33 0"] }} className="cp-thin" fill="none" transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }} />
-      <motion.g animate={{ y: [-30, 24] }} initial={{ y: -30 }} transition={{ duration: 1.6, ease }}>
-        <g transform="translate(20 18) scale(0.8)"><Mold /></g>
+      <Paints />
+      <ellipse cx="100" cy="204" fill="url(#sq-floor)" rx="82" ry="7" />
+      {/* wooden tub (oke) of hot water, back rim */}
+      <ellipse cx="100" cy="122" fill="#8f6a42" rx="72" ry="9" />
+      <motion.g animate={{ y: [-40, 18] }} initial={{ y: -40 }} transition={{ duration: 1.6, ease }}>
+        <g transform="translate(22 6) scale(0.78)">
+          <Mold shape={shape} />
+        </g>
       </motion.g>
-      {[70, 100, 130].map((x, i) => (
-        <motion.path animate={{ opacity: [0, 0.8, 0], y: [0, -26] }} className="cp-thin" d={`M${x} 112c-4-6 4-10 0-16`} fill="none" key={x} transition={{ duration: 2, delay: i * 0.5, repeat: Infinity }} />
+      {/* water surface, then the tub's front wall */}
+      <clipPath id="sq-tub">
+        <ellipse cx="100" cy="122" rx="70" ry="8.4" />
+      </clipPath>
+      <motion.path
+        clipPath="url(#sq-tub)"
+        animate={{ d: ["M30 120q18-3 35 0t35 0 35 0 35 0V204H30Z", "M30 120q18 3 35 0t35 0 35 0 35 0V204H30Z", "M30 120q18-3 35 0t35 0 35 0 35 0V204H30Z"] }}
+        fill="url(#sq-water)"
+        transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <path d="M28 122a72 9 0 0 0 144 0l-10 78a62 7 0 0 1-124 0Z" fill="url(#sq-wood)" />
+      {[0.25, 0.5, 0.75].map((f) => (
+        <path d={`M${28 + 144 * f - 4} 130v70`} fill="none" key={f} stroke="#8a6238" strokeOpacity="0.3" strokeWidth="0.8" />
+      ))}
+      <path d="M31 142a69 8 0 0 0 138 0" fill="none" stroke="url(#sq-copper)" strokeWidth="4" />
+      <path d="M36 184a64 7 0 0 0 128 0" fill="none" stroke="url(#sq-copper)" strokeWidth="4" />
+      {/* steam */}
+      {[76, 100, 124].map((x, i) => (
+        <motion.path
+          animate={{ opacity: [0, 0.5, 0], y: [0, -30] }}
+          d={`M${x} 112c-5-6 5-10 0-16s5-10 0-16`}
+          fill="none"
+          key={x}
+          stroke="#9a948a"
+          strokeLinecap="round"
+          strokeWidth="2.4"
+          transition={{ duration: 2.4, delay: i * 0.6, repeat: Infinity }}
+        />
       ))}
     </g>
   );
 }
 
-function PourScene() {
+function PourScene({ shape }: { shape: Shape }) {
   return (
     <g>
-      <Mold />
-      {/* ladle */}
-      <motion.g animate={{ rotate: [0, 28] }} initial={{ rotate: 0 }} style={{ transformOrigin: "150px 40px" }} transition={{ duration: 1.2, ease }}>
-        <path className="cp-line" d="M110 30q0 18 20 18t20-18Z" fill="#fff" />
-        <path className="cp-line" d="M150 30l36-16" />
+      <Paints />
+      <Mold shape={shape} />
+      {/* molten wax rising in the cavity (cut-away) */}
+      <clipPath id="sq-cav">
+        <path d={cavity(shape)} />
+      </clipPath>
+      <g clipPath="url(#sq-cav)">
+        <motion.rect animate={{ scaleY: 1 }} fill="url(#sq-molten)" height="96" initial={{ scaleY: 0 }} style={{ originY: 1 }} transition={{ delay: 1.4, duration: 1.8, ease: "easeInOut" }} width="40" x="80" y="72" />
+        <motion.rect animate={{ y: -95 }} fill="#fbe7a8" height="3" initial={{ y: 0 }} opacity={0.8} transition={{ delay: 1.4, duration: 1.8, ease: "easeInOut" }} width="40" x="80" y="166" />
+      </g>
+      {/* ladle of copper, tipping */}
+      <motion.g animate={{ rotate: [0, -28] }} initial={{ rotate: 0 }} style={{ originX: 0.51, originY: 0.74 }} transition={{ duration: 1.2, ease }}>
+        <path d="M150 30l38-16" stroke="#6b4a2c" strokeLinecap="round" strokeWidth="3" />
+        <path d="M110 30q0 19 20 19t20-19Z" fill="url(#sq-copper)" />
+        <ellipse cx="130" cy="30" fill="#f2cf74" rx="20" ry="3" />
+        <ellipse cx="130" cy="30" fill="none" rx="20" ry="3" stroke="#7d4524" strokeWidth="0.8" />
       </motion.g>
-      <motion.path animate={{ pathLength: 1, opacity: 1 }} className="cp-line" d="M112 44q-6 14-12 28" fill="none" initial={{ pathLength: 0, opacity: 0 }} transition={{ delay: 1, duration: 0.6 }} />
-      <motion.rect animate={{ height: 96, y: 74 }} className="cp-wax" height={0} initial={{ height: 0, y: 170 }} transition={{ delay: 1.4, duration: 1.8, ease: "easeInOut" }} width="24" x="88" y="170" />
+      {/* the stream */}
+      <motion.path animate={{ pathLength: 1, opacity: 1 }} d="M110 50q-5 10-10 24" fill="none" initial={{ pathLength: 0, opacity: 0 }} stroke="#e8b752" strokeLinecap="round" strokeWidth="2.6" transition={{ delay: 1, duration: 0.6 }} />
     </g>
   );
 }
 
-function LiftScene() {
+function LiftScene({ shape }: { shape: Shape }) {
   return (
     <g>
-      <Mold open />
+      <Paints />
+      <Mold open shape={shape} />
       <motion.g animate={{ y: -34 }} initial={{ y: 0 }} transition={{ delay: 0.8, duration: 1.2, ease }}>
-        <path className="cp-body cp-line" d="M88 72h24c0 0-4 30-4 50s4 44 4 44H88s4-24 4-44-4-50-4-50Z" />
-        <rect className="cp-wick" height="10" width="5" x="97.5" y="62" />
-        {/* bamboo skewer still in the wick */}
-        <path className="cp-thin" d="M100 62V40" />
+        {/* bamboo skewer still through the hollow wick */}
+        <path d="M100 66V34" stroke="#c9a96e" strokeLinecap="round" strokeWidth="2.2" />
+        <path d={cavity(shape)} fill="url(#sq-wax)" />
+        <path d={cavity(shape)} fill="none" stroke="var(--ink)" strokeOpacity="0.4" strokeWidth="0.7" />
+        <ellipse cx="100" cy="72" fill="#f8f0dc" rx={shape === "ikari" ? 15 : 11} ry="2.6" stroke="var(--ink)" strokeOpacity="0.4" strokeWidth="0.7" />
+        <path d="M97.5 72.5C97.6 68 98 65 99.2 62.5h1.6C102 65 102.4 68 102.5 72.5Z" fill="#1d1714" />
       </motion.g>
     </g>
   );
 }
 
-const SCENES: { key: string; label: L; Scene: () => React.ReactElement }[] = [
+const SCENES: { key: string; label: L; Scene: (p: { shape: Shape }) => React.ReactElement }[] = [
   { key: "warm", label: { ja: "木型を湯で温める", en: "Warm the wooden mold in hot water" }, Scene: WarmScene },
   { key: "pour", label: { ja: "溶かした蝋を流し込む", en: "Pour in the melted wax" }, Scene: PourScene },
   { key: "lift", label: { ja: "固まったら型から抜く", en: "Lift the candle out once it sets" }, Scene: LiftScene },
 ];
 
 /** Step 4: an educational three-part molding sequence. Plays on its own; tap to skip ahead. */
-export function MoldingSequence() {
+export function MoldingSequence({ shape = "ikari" }: { shape?: CandleShape }) {
   const { pick, t } = useLang();
   const [i, setI] = useState(0);
 
@@ -92,7 +210,7 @@ export function MoldingSequence() {
       <button aria-label={t("次の場面", "Next scene")} className="sequence-stage" onClick={() => setI((n) => (n + 1) % SCENES.length)} type="button">
         <AnimatePresence mode="wait">
           <motion.svg animate={{ opacity: 1 }} exit={{ opacity: 0 }} initial={{ opacity: 0 }} key={scene.key} transition={{ duration: 0.35 }} viewBox="0 0 200 220">
-            <scene.Scene />
+            <scene.Scene shape={shape} />
           </motion.svg>
         </AnimatePresence>
       </button>

@@ -49,7 +49,7 @@ export function StudioScene({
           <div className="scene-inset-img">
             <Image alt={pick(scene.inset.caption)} fill sizes="180px" src={scene.inset.src} />
           </div>
-          <figcaption>{pick(scene.inset.caption)}</figcaption>
+          <figcaption>{pick(scene.inset.caption)}{scene.inset.credit ? <span className="scene-inset-credit">{scene.inset.credit}</span> : null}</figcaption>
         </motion.figure>
       ) : null}
 

@@ -1,3 +1,5 @@
+import shopPhotos from "@/lib/product-images.json";
+
 /**
  * Every photo slot on the site in one place. A slot set to null renders a stone placeholder block
  * with its label (see PhotoSlot in components/ui.tsx). Drop a file into /public/images, point the
@@ -21,12 +23,17 @@ export const PHOTO_LABELS: Record<keyof typeof PHOTOS, { ja: string; en: string 
   homeDesign: { ja: "絵付け · 絵師の手元", en: "Design photo · the painter at work" },
 };
 
-/** Product photos, only where an attached photo plausibly shows that product. Everything else gets a labelled stone block. */
-export const PRODUCT_PHOTOS: Record<string, string> = {
+/**
+ * Product photos: each product's own photo from the studio's online shop (downloaded at the client's
+ * request by scripts/fetch-product-images.mjs into public/images/products). A product without one
+ * falls back to an attached photo that shows it, then to a labelled stone block.
+ */
+const FALLBACK_PRODUCT_PHOTOS: Record<string, string> = {
   "teshoku-hand-forged": "/images/hand-held-candle-iron-holder.jpg",
   "ikari-gata-15-monme": "/images/single-candle-cedar-shelf.jpg",
   "painted-2-monme-western-flowers": "/images/gift-box-painted-candles.jpg",
 };
+export const PRODUCT_PHOTOS: Record<string, string> = { ...FALLBACK_PRODUCT_PHOTOS, ...(shopPhotos as Record<string, string>) };
 
 /**
  * The studio scenes behind the design flow (/design): one workshop photo per step, with a caption
@@ -43,7 +50,7 @@ export type Scene = {
   term?: string;
   note?: string;
   /** A second, smaller photo pinned on the scene. */
-  inset?: { src: string; caption: { ja: string; en: string } };
+  inset?: { src: string; caption: { ja: string; en: string }; credit?: string };
 };
 
 export const DESIGN_SCENES: Scene[] = [
@@ -59,7 +66,14 @@ export const DESIGN_SCENES: Scene[] = [
     inset: { src: "/images/wicks-on-skewers.webp", caption: { ja: "竹串に差した芯", en: "Wicks on skewers" } },
   },
   { src: "/images/wick-tray.jpg", focus: "center 45%", caption: { ja: "木型に入れる前の芯", en: "Wicks ready for the wooden molds" }, term: "芯差し", note: "mold" },
-  { src: "/images/hand-layering-wax.webp", focus: "45% 40%", caption: { ja: "手で蝋を塗り重ねる", en: "Rubbing on warm wax by hand" }, term: "清浄生掛け", note: "layer" },
+  {
+    src: "/images/hand-layering-wax.webp",
+    focus: "45% 40%",
+    caption: { ja: "手で蝋を塗り重ねる", en: "Rubbing on warm wax by hand" },
+    term: "清浄生掛け",
+    note: "layer",
+    inset: { src: "/images/finish-colours-museum.jpg", caption: { ja: "朱と白のろうそく", en: "Vermilion and white" }, credit: "Daderot · CC0" },
+  },
   {
     src: "/images/gift-box-painted-candles.jpg",
     focus: "center 70%",
@@ -104,5 +118,16 @@ export const WAX_PHOTOS: Record<"haze" | "rice" | "palm", { src: string; focus?:
     focus: "center 45%",
     credit: "Officialbernard1 · CC BY 4.0",
     source: "https://commons.wikimedia.org/wiki/File:Oil_Palm_Fruit_Bunch.jpg",
+  },
+};
+
+/** Finish choice photos (design step 5). White is the studio's own photo; vermilion is credited from Wikimedia Commons. */
+export const FINISH_PHOTOS: Record<"white" | "vermilion", { src: string; focus?: string; credit?: string; source?: string }> = {
+  white: { src: "/images/single-candle-cedar-shelf.jpg", focus: "78% 55%" },
+  vermilion: {
+    src: "/images/finish-vermilion-candle.jpg",
+    focus: "38% 55%",
+    credit: "サフィル · CC BY-SA 4.0",
+    source: "https://commons.wikimedia.org/wiki/File:JapaneseCandleAndCandlestick_Warousoku_Shokudai.jpg",
   },
 };

@@ -1166,7 +1166,9 @@ html[lang="ja"] .product-card h3 { letter-spacing: 0.02em; }
 .cp-hair { fill: none; stroke: var(--muted-2); stroke-width: 0.6; }
 .cp-body { fill: #fff; stroke: none; }
 .cp-wax { fill: var(--stone-deep); }
-.cp-wick { fill: var(--ink); }
+.cp-wick { fill: #1d1714; }
+.cp-edge { stroke: var(--ink); stroke-opacity: 0.55; stroke-width: 0.8; stroke-linejoin: round; }
+.cp-sheen { fill: none; stroke: #fff; stroke-opacity: 0.22; stroke-width: 0.8; stroke-linecap: round; }
 .cp-flame { fill: #fff; stroke: var(--ink); stroke-width: 1; }
 .cp-flame-core { fill: var(--stone-deep); stroke: none; }
 .cp-flame-wrap { animation: flame-sway 2.6s ease-in-out infinite, flame-flicker 0.18s steps(2) infinite alternate; transform-box: view-box; }
@@ -1676,3 +1678,30 @@ button.wax-choice[aria-pressed="true"] .wax-check { opacity: 1; transform: none;
 button.wax-choice { height: 100%; grid-template-rows: auto 1fr; }
 .wax-text { align-content: start; }
 @media (max-width: 1100px) { button.wax-choice { grid-template-rows: none; } }
+/* step 5: finish photo cards, real candle colours */
+.wax-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wax-grid.two .wax-photo { aspect-ratio: 4 / 3; }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 50%; vertical-align: -2px; }
+button.wax-choice[aria-pressed="true"] .swatch { border-color: rgba(255, 255, 255, 0.6); }
+.cp-vermilion { fill: #c2452d; }
+.scene-inset-credit { display: block; margin-top: 2px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; opacity: 0.8; }
+@media (max-width: 1100px) { .wax-grid.two { grid-template-columns: 1fr; } }
+/* step 5: finish photo cards, real candle colours */
+.wax-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.wax-grid.two .wax-photo { aspect-ratio: 4 / 3; }
+.swatch { display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 50%; vertical-align: -2px; }
+button.wax-choice[aria-pressed="true"] .swatch { border-color: rgba(255, 255, 255, 0.6); }
+.cp-vermilion { fill: #c2452d; }
+.scene-inset-credit { display: block; margin-top: 2px; font-weight: 400; letter-spacing: 0.04em; text-transform: none; opacity: 0.8; }
+@media (max-width: 1100px) { .wax-grid.two { grid-template-columns: 1fr; } }
+/* the live sketch on the studio photo: no card. A soft dark, blurred halo behind it lifts the candle off the photo */
+.scene-preview { isolation: isolate; width: clamp(170px, 17vw, 260px); border-radius: 0; background: transparent; padding: 0; box-shadow: none; }
+.scene-preview::before {
+  position: absolute; inset: -22% -55%; z-index: -1; content: ""; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(12, 9, 6, 0.62), rgba(12, 9, 6, 0.38) 55%, rgba(12, 9, 6, 0));
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 50%, transparent 100%); mask-image: radial-gradient(closest-side, #000 50%, transparent 100%);
+}
+.scene-preview .candle-preview { background: transparent; filter: drop-shadow(0 0 18px rgba(255, 238, 205, 0.38)) drop-shadow(0 14px 22px rgba(0, 0, 0, 0.5)); }
+.scene-preview-label { color: rgba(255, 255, 255, 0.82); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6); }
+@media (max-width: 900px) { .scene-preview { width: 112px; } .scene-preview::before { inset: -18% -45%; } }

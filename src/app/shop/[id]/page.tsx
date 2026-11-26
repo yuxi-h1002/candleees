@@ -77,7 +77,7 @@ function ProductDetail() {
       </nav>
       <div className="product-layout">
         <div className="product-media">
-          <ProductPhoto priority product={product} ratio="4 / 5" sizes="(max-width: 900px) 100vw, 50vw" />
+          <ProductPhoto priority product={product} ratio="1 / 1" sizes="(max-width: 900px) 100vw, 50vw" />
         </div>
         <div className="product-info">
           {category ? <p className="eyebrow">{pick(category.name)}</p> : null}

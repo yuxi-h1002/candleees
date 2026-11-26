@@ -37,9 +37,10 @@ export const WAXES: { id: Wax; name: L; hint: L }[] = [
   },
 ];
 
-export const FINISHES: { id: Finish; name: L; hint: L }[] = [
-  { id: "white", name: { ja: "白", en: "White" }, hint: { ja: "日々のお灯明やご法事に。", en: "For the daily altar light and memorial services." } },
-  { id: "vermilion", name: { ja: "朱", en: "Vermilion" }, hint: { ja: "お正月やお盆など、よろこびを伝えるときに。", en: "For New Year, Obon and times of good news." } },
+/** swatch: the candle's own colour (wax white / vermilion). */
+export const FINISHES: { id: Finish; name: L; hint: L; swatch: string }[] = [
+  { id: "white", swatch: "#f3ece0", name: { ja: "白", en: "White" }, hint: { ja: "日々のお灯明やご法事に。", en: "For the daily altar light and memorial services." } },
+  { id: "vermilion", swatch: "#c2452d", name: { ja: "朱", en: "Vermilion" }, hint: { ja: "お正月やお盆など、よろこびを伝えるときに。", en: "For New Year, Obon and times of good news." } },
 ];
 
 export const MOTIFS: { id: Motif; name: L }[] = [

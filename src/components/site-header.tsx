@@ -104,9 +104,9 @@ function HeaderInner() {
   }, [mobileOpen]);
 
   const customerLinks = [
+    { href: "/", label: t("ホーム", "Home"), active: pathname === "/" },
     { href: "/shop", label: t("ショップ", "Shop"), active: pathname.startsWith("/shop") },
     { href: "/design", label: t("ろうそくをつくる", "Design your own"), active: pathname.startsWith("/design") },
-    { href: "/#story", label: t("工房について", "The studio"), active: false },
   ];
 
   const user = isPortal ? artisan : customer;
