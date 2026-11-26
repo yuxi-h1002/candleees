@@ -1670,3 +1670,9 @@ button.wax-choice[aria-pressed="true"] .wax-check { opacity: 1; transform: none;
 .role-switch { margin-bottom: 36px; }
 .flow[data-step="signup"] .flow-screen { padding-bottom: 8px; }
 .flow[data-step="signup"] .flow-bar { padding: 14px 0 22px; }
+/* wax cards: same height in a row, credits on one line underneath */
+.wax-grid { align-items: stretch; }
+.wax-card { grid-template-rows: 1fr auto; }
+button.wax-choice { height: 100%; grid-template-rows: auto 1fr; }
+.wax-text { align-content: start; }
+@media (max-width: 1100px) { button.wax-choice { grid-template-rows: none; } }
