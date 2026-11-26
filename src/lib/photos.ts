@@ -50,7 +50,6 @@ export type Scene = {
   term?: string;
   note?: string;
   /** A second, smaller photo pinned on the scene. */
-  inset?: { src: string; caption: { ja: string; en: string }; credit?: string };
 };
 
 export const DESIGN_SCENES: Scene[] = [
@@ -63,7 +62,6 @@ export const DESIGN_SCENES: Scene[] = [
     caption: { ja: "溶かした植物の蝋", en: "Melted plant wax" },
     term: "木蝋",
     note: "wick",
-    inset: { src: "/images/wicks-on-skewers.webp", caption: { ja: "竹串に差した芯", en: "Wicks on skewers" } },
   },
   { src: "/images/wick-tray.jpg", focus: "center 45%", caption: { ja: "木型に入れる前の芯", en: "Wicks ready for the wooden molds" }, term: "芯差し", note: "mold" },
   {
@@ -72,7 +70,6 @@ export const DESIGN_SCENES: Scene[] = [
     caption: { ja: "手で蝋を塗り重ねる", en: "Rubbing on warm wax by hand" },
     term: "清浄生掛け",
     note: "layer",
-    inset: { src: "/images/finish-colours-museum.jpg", caption: { ja: "朱と白のろうそく", en: "Vermilion and white" }, credit: "Daderot · CC0" },
   },
   {
     src: "/images/gift-box-painted-candles.jpg",
@@ -80,7 +77,6 @@ export const DESIGN_SCENES: Scene[] = [
     caption: { ja: "絵師が描いた絵ろうそく", en: "Candles painted by the studio's painter" },
     term: "絵蝋燭",
     note: "paint",
-    inset: { src: "/images/painted-candles-tray.jpg", caption: { ja: "京の絵ろうそく", en: "Kyoto e-rōsoku" } },
   },
   { src: "/images/flame-closeup-wick.jpg", focus: "center 35%", caption: { ja: "上下を切りそろえて、灯す", en: "Trimmed, then lit" }, term: "上切り・下切り", note: "trim" },
   { src: "/images/hand-held-candle-iron-holder.jpg", focus: "center 30%", caption: { ja: "あなたのろうそくを工房へ", en: "Your candle, on its way to the studio" }, term: "特注" },

@@ -188,7 +188,7 @@ export function CandlePreview({ design, thickness = 1, showFinish = true, showDe
 
         {showDesign && design.mode === "motif" && design.motif ? (
           <g clipPath={`url(#body-${id})`} style={{ color: motifColor }}>
-            <svg fill="none" height={box.h} opacity={0.88} preserveAspectRatio="xMidYMid meet" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.2} viewBox="0 0 100 100" width={box.w} x={box.x} y={box.y}>
+            <svg fill="none" height={box.h} opacity={0.92} preserveAspectRatio="xMidYMid meet" style={vermilion ? undefined : { mixBlendMode: "multiply" }} viewBox="0 0 100 100" width={box.w} x={box.x} y={box.y}>
               <MotifArt motif={design.motif} />
             </svg>
           </g>

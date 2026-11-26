@@ -12,7 +12,6 @@ export default function ShopPage() {
       <header className="shop-head">
         <p className="eyebrow">{t("京蝋燭なかむら", "Kyo-rousoku Nakamura")}</p>
         <h1>{t("ショップ", "Shop")}</h1>
-        <p>{t("ひとつずつ手でつくる和ろうそくと、燭台・道具。", "Handmade Japanese candles, holders and tools.")}</p>
       </header>
       <Suspense fallback={<Skeleton />}>
         <Storefront />

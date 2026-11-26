@@ -44,15 +44,6 @@ export function StudioScene({
       <div className="scene-shade" />
       <div className="scene-grain" />
 
-      {scene.inset ? (
-        <motion.figure animate={{ opacity: 1, y: 0, rotate: -2 }} className="scene-inset" initial={{ opacity: 0, y: 12, rotate: -4 }} key={`inset-${sceneKey}`} transition={{ delay: 0.5, duration: 0.7, ease }}>
-          <div className="scene-inset-img">
-            <Image alt={pick(scene.inset.caption)} fill sizes="180px" src={scene.inset.src} />
-          </div>
-          <figcaption>{pick(scene.inset.caption)}{scene.inset.credit ? <span className="scene-inset-credit">{scene.inset.credit}</span> : null}</figcaption>
-        </motion.figure>
-      ) : null}
-
       {preview ? <div className="scene-preview">{preview}</div> : null}
 
       <motion.div animate={{ opacity: 1, y: 0 }} className="scene-caption" initial={{ opacity: 0, y: 14 }} key={`cap-${sceneKey}`} transition={{ delay: 0.25, duration: 0.7, ease }}>
