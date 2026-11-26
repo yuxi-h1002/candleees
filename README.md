@@ -45,9 +45,11 @@ If `SITE_PASSWORD` is missing, a deployed site refuses all requests (503) rather
 | **Account**: Cart, Orders (shop + custom, with status pills), Messages (one chat per custom order) | `/account?tab=cart\|orders\|messages`, `/checkout` | EN default |
 | Shopping guide summaries | `/info/shipping`, `/info/terms`, `/info/legal`, `/info/privacy` | EN default |
 | Sign in | `/sign-in?role=customer\|artisan&next=…` | — |
-| **Artisan**: ホーム (live storefront with Edit links) / 商品 (price, stock, visible) / 注文 (custom requests, shop orders, inquiries) / 分析 (monthly letter + craft news) | `/artisan`, `/artisan/shop`, `/artisan/orders`, `/artisan/orders/[id]`, `/artisan/analytics` | JP default (EN toggle) |
+| **Artisan**: ホーム (summary tiles + live storefront with Edit links) / 商品 (price, stock, visible) / 注文 (custom requests, shop orders, inquiries) / 分析 (colourful dashboard: live counters, key-insight cards, craft news with photos) | `/artisan`, `/artisan/shop`, `/artisan/orders`, `/artisan/orders/[id]`, `/artisan/analytics` | JP default (EN toggle) |
 
 Each side remembers its own language (`nakamura-lang` in localStorage): customer pages default to English, `/artisan/*` to Japanese.
+
+**Colour on the artisan side.** The customer site keeps the kobo v2 rule (ink on white, stone surfaces, colour only from the photos). The artisan dashboard is the one exception, by request: warm pastels taken from the candles (haze-berry green, vermilion blush, wax cream, wisteria), scoped to `.dash` in `globals.css`.
 
 ## Where the data lives
 
@@ -78,7 +80,7 @@ Dependency-free, sequential requests ~0.5 s apart, HTML only: it never downloads
 npm run fetch:news  # node scripts/fetch-news.mjs → src/data/news.json
 ```
 
-Pulls Google News RSS for 「京都 伝統工芸」, 「和蝋燭」, "candle trend Japan" and "home fragrance candle market", keeps up to 6 items, and adds a fixed per-topic "why it matters" line (no AI call). `.github/workflows/fetch-news.yml` runs it every **Monday 06:00 JST** (Sunday 21:00 UTC) and commits `news.json` when it changes; it can also be started by hand from the Actions tab. Until the first run, `news.json` holds **clearly marked sample items** ("[Sample]", source "Sample data").
+Pulls Google News RSS for 「京都 伝統工芸」, 「和蝋燭」, "candle trend Japan" and "home fragrance candle market", keeps up to 6 items, and adds a fixed per-topic "why it matters" line (no AI call). `.github/workflows/fetch-news.yml` runs it every **Monday 06:00 JST** (Sunday 21:00 UTC) and commits `news.json` when it changes; it can also be started by hand from the Actions tab. `news.json` currently holds **six real articles picked by hand** (Nakamura Rousoku's fourth-generation maker interview, workshop features, a 2026 candle-market report). Each card shows the publisher's own preview image (`og:image` URL, loaded from the publisher as a link preview, never copied into the repo); the script fetches that image for new items too. The "why it matters" lines are written for the demo.
 
 ## Photos and image slots
 

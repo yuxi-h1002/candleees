@@ -81,13 +81,17 @@ export type Insight = {
   id: string;
   title: L;
   body: L;
+  /** The one number to read at a glance, with a short caption. */
+  metric: { value: string; caption: L };
+  /** Card colour on the artisan dashboard. */
+  tone: "lime" | "rose" | "lilac" | "wax";
   visual: { kind: "bars"; values: number[]; labels: L[]; highlight?: number } | { kind: "spark"; values: number[] } | { kind: "share"; value: number; label: L };
 };
 
 export type MonthlyReport = {
   month: L;
   insights: Insight[];
-  totals: { requestsThisMonth: number; requestsLastMonth: number; requestsThisWeek: number };
+  totals: { requestsThisMonth: number; requestsLastMonth: number; requestsThisWeek: number; visits: number[] };
 };
 
 const DESIGN_STEPS: L[] = [
@@ -167,6 +171,8 @@ export function monthlyReport(now = new Date()): MonthlyReport {
           ja: `今月の冬の絵柄の相談は${winterNow}人で、先月の${winterBefore}人より少なめでした。`,
           en: `${winterNow} customers asked for Christmas or New Year designs this month, fewer than ${winterBefore} last month.`,
         },
+    metric: { value: String(winterNow), caption: { ja: `冬の絵柄のご相談（先月 ${winterBefore}）`, en: `winter design requests (last month ${winterBefore})` } },
+    tone: "rose",
     visual: { kind: "bars", values: [winterBefore, winterNow], labels: [{ ja: "先月", en: "Last month" }, { ja: "今月", en: "This month" }], highlight: 1 },
   });
 
@@ -185,6 +191,8 @@ export function monthlyReport(now = new Date()): MonthlyReport {
       ja: `ろうそくをデザインし始めた${reached[0]}人のうち、${stopped}人（${pct(stopped, reached[worst - 1])}%）が「${stepName.ja}」の画面でやめていました。${worst === 3 ? "それぞれの蝋の写真を短く載せると、選びやすくなるかもしれません。" : "この画面の説明を短くすると良いかもしれません。"}`,
       en: `Of the ${reached[0]} visitors who started designing, ${stopped} (${pct(stopped, reached[worst - 1])}%) stopped at the ${stepName.en.toLowerCase()} step. ${worst === 3 ? "A short photo of each wax might help." : "A shorter explanation on that screen might help."}`,
     },
+    metric: { value: `${pct(stopped, reached[worst - 1])}%`, caption: { ja: `「${stepName.ja}」でやめた人`, en: `stopped at the ${stepName.en.toLowerCase()} step` } },
+    tone: "lilac",
     visual: { kind: "bars", values: reached, labels: DESIGN_STEPS, highlight: worst },
   });
 
@@ -199,6 +207,8 @@ export function monthlyReport(now = new Date()): MonthlyReport {
       ja: `今月の特注のご相談${thisMonth.length}件のうち${abroad.length}件（${share}%）が海外のお客様からでした。そのうち${insta}件はInstagramでお店を知った方です。`,
       en: `Visitors from outside Japan made up ${share}% of custom requests (${abroad.length} of ${thisMonth.length}). ${insta > abroad.length / 2 ? "Most" : `${insta}`} found you through Instagram.`,
     },
+    metric: { value: `${share}%`, caption: { ja: "海外からの特注のご相談", en: "of custom requests from abroad" } },
+    tone: "lime",
     visual: { kind: "share", value: share, label: { ja: "海外", en: "Outside Japan" } },
   });
 
@@ -213,6 +223,8 @@ export function monthlyReport(now = new Date()): MonthlyReport {
       ja: `この2週間の訪問者は${secondHalf}人で、その前の2週間より${Math.abs(change)}%${change >= 0 ? "増えました" : "減りました"}。贈り物の季節が近づいています。`,
       en: `${secondHalf} people visited in the last two weeks, ${Math.abs(change)}% ${change >= 0 ? "more" : "fewer"} than the two weeks before. Gift season is coming.`,
     },
+    metric: { value: `${change >= 0 ? "+" : ""}${change}%`, caption: { ja: "訪問者（直近2週間）", en: "visitors, last two weeks" } },
+    tone: "wax",
     visual: { kind: "spark", values: visits },
   });
 
@@ -225,6 +237,7 @@ export function monthlyReport(now = new Date()): MonthlyReport {
       requestsThisMonth: thisMonth.length,
       requestsLastMonth: lastMonth.length,
       requestsThisWeek: Math.max(3, Math.round(thisMonth.length * (Math.min(7, now.getDate()) / Math.max(7, now.getDate())))),
+      visits,
     },
   };
 }

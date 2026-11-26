@@ -7,6 +7,7 @@
  * the result. Run locally with `npm run fetch:news`. No dependencies (Node 18+ global fetch).
  *
  * The "why it matters" line is a fixed, per-topic sentence (no AI call): this is a demo.
+ * Each item also gets the publisher's preview image URL (og:image) when it can be found.
  * If every feed fails, the existing news.json is left untouched.
  */
 import { readFile, writeFile } from "node:fs/promises";
@@ -64,6 +65,23 @@ const tag = (xml, name) => {
   return m ? decode(m[1]) : "";
 };
 
+/**
+ * Best effort: follow the article link and read the publisher's own preview image (og:image), which the
+ * dashboard shows as a link preview (the image is never downloaded into the repo). Google News links
+ * sometimes stay on news.google.com; then there is no image and the card shows the source name instead.
+ */
+async function previewImage(url) {
+  try {
+    const res = await fetch(url, { redirect: "follow", headers: { "User-Agent": "Mozilla/5.0 artisanwebsite-candle-news/1.0" }, signal: AbortSignal.timeout(10000) });
+    if (!res.ok || new URL(res.url).hostname.endsWith("news.google.com")) return undefined;
+    const html = (await res.text()).slice(0, 400000);
+    const m = html.match(/<meta[^>]+property=["']og:image["'][^>]*content=["']([^"']+)/i) || html.match(/<meta[^>]+content=["']([^"']+)["'][^>]*property=["']og:image["']/i);
+    return m ? decode(m[1]) : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 async function fetchQuery({ q, hl, gl, topic, why }) {
   const url = `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=${hl}&gl=${gl}&ceid=${gl}:${hl.split("-")[0]}`;
   const res = await fetch(url, { headers: { "User-Agent": "artisanwebsite-candle-news/1.0" } });
@@ -105,7 +123,12 @@ async function main() {
     seen.add(item.url);
     mixed.push(item);
   }
-  const out = { updatedAt: new Date().toISOString(), sample: false, items: mixed.slice(0, MAX_ITEMS) };
+  const picked = mixed.slice(0, MAX_ITEMS);
+  for (const item of picked) {
+    const image = await previewImage(item.url);
+    if (image) item.image = image;
+  }
+  const out = { updatedAt: new Date().toISOString(), sample: false, items: picked };
 
   let previous = "";
   try {

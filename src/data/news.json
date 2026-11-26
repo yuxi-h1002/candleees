@@ -1,57 +1,67 @@
 {
-  "updatedAt": "2026-11-25T00:00:00.000Z",
-  "sample": true,
-  "note": "SAMPLE ITEMS so the demo works before the first run of scripts/fetch-news.mjs. They are placeholders, not real news. The weekly GitHub Action replaces this file.",
+  "updatedAt": "2026-11-26T00:00:00.000Z",
+  "sample": false,
+  "note": "Real articles picked by hand on 2026-11-26. Images are the publishers' own preview (og:image) URLs, shown as link previews and not copied into this repo. The weekly GitHub Action (scripts/fetch-news.mjs) replaces this list with fresh Google News results.",
   "items": [
     {
-      "id": "sample-1",
-      "sample": true,
-      "topic": "kyoto-craft",
-      "title": "[Sample] Kyoto traditional craft fair announces winter dates",
-      "source": "Sample data",
-      "date": "2026-11-20",
-      "url": "",
-      "why": { "ja": "冬の工芸市は、絵ろうそくを直接見てもらえる機会です。", "en": "A winter craft fair is a chance to show painted candles in person." }
-    },
-    {
-      "id": "sample-2",
-      "sample": true,
+      "id": "agata-nakamura-2026",
       "topic": "wa-rousoku",
-      "title": "[Sample] Temples look for plant-wax candles for New Year services",
-      "source": "Sample data",
-      "date": "2026-11-18",
-      "url": "",
-      "why": { "ja": "お正月前は朱のろうそくの需要が高まる時期です。", "en": "Demand for vermilion candles rises before New Year." }
+      "title": "中村ローソク｜創業1887年、京の和蝋燭を四代目職人が語る【動画】",
+      "source": "agatajapan",
+      "date": "2026-11",
+      "url": "https://agatajapan.com/shinise/nakamura-rosoku-kyoto-warousoku",
+      "image": "https://agatajapan.com/wp-content/uploads/2026/11/nakamura-rosoku-kyoto-warousoku-thumb.jpg",
+      "why": { "ja": "四代目・田川広一さんの44分のインタビュー動画と工房の紹介。お店のページやSNSで紹介できます。", "en": "A 44-minute interview with the studio's fourth-generation maker, Kōichi Tagawa. Worth sharing on the shop page and social media." }
     },
     {
-      "id": "sample-3",
-      "sample": true,
+      "id": "japan-documented-isobe-2026",
+      "topic": "wa-rousoku",
+      "title": "Visit Japan's Oldest Warōsoku Candle Workshop",
+      "source": "Japan Documented",
+      "date": "2026-08-29",
+      "url": "https://japan-documented.com/?p=3514",
+      "image": "https://japan-documented.com/wp-content/uploads/2026/10/isobe-warosoku-workshop-interior.jpg",
+      "why": { "ja": "工房見学を紹介する英語の旅行記事が増えています。海外の方向けの見学案内を考える参考に。", "en": "English travel writers are covering candle workshop visits. A useful model if the studio opens its own doors to visitors." }
+    },
+    {
+      "id": "accessnewswire-scented-2026",
       "topic": "candle-trend",
-      "title": "[Sample] Natural-wax candles keep growing in European gift shops",
-      "source": "Sample data",
-      "date": "2026-11-14",
-      "url": "",
-      "why": { "ja": "植物の蝋であることを英語でも伝えると、海外のお客様に届きやすくなります。", "en": "Saying \"plant wax\" clearly in English helps reach customers abroad." }
+      "title": "Scented Candle Market Outlook 2026–2036: Global Industry to Surpass USD 6,384.3 million by 2036 at 4.5% CAGR",
+      "source": "ACCESS Newswire",
+      "date": "2026-02-23",
+      "url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/scented-candle-market-outlook-2026-2036-global-industry-to-surpa-1139833",
+      "image": "https://app.accessnewswire.com/imagelibrary/0f3cdccd-132d-45a5-956a-376d036e704f/1139833/scented-candle.png",
+      "why": { "ja": "高級志向と天然の蝋への関心が市場を押し上げています。植物の蝋であることは大きな強みです。", "en": "Premium products and natural waxes are driving growth. Plant wax is exactly what this market is looking for." }
     },
     {
-      "id": "sample-4",
-      "sample": true,
-      "topic": "home-fragrance",
-      "title": "[Sample] Home-fragrance buyers ask for low-soot, unscented options",
-      "source": "Sample data",
-      "date": "2026-11-10",
-      "url": "",
-      "why": { "ja": "ススが少ないという和ろうそくの特長が、そのまま選ばれる理由になります。", "en": "Low soot, a natural strength of Japanese candles, is exactly what these buyers want." }
+      "id": "nikkostyle-workshop-2026",
+      "topic": "wa-rousoku",
+      "title": "2026.3.20（金・祝）開催　和ろうそくワークショップ",
+      "source": "ニッコースタイル名古屋",
+      "date": "2026-02-11",
+      "url": "https://nagoya.nikkostyle.jp/news/warousoku-ws-march2026/",
+      "image": "https://nagoya.nikkostyle.jp/wp-content/uploads/sites/106/2024/02/9D258491-7938-45DD-A65C-6B3381554B33_2.jpg",
+      "why": { "ja": "ホテルの絵付けワークショップが満席に。ホテルや宿との体験コラボの可能性があります。", "en": "A hotel's candle-painting workshop sold out. Hotels and inns could be partners for hands-on events." }
     },
     {
-      "id": "sample-5",
-      "sample": true,
+      "id": "jpost-kyoto-hanukkah-2021",
       "topic": "kyoto-craft",
-      "title": "[Sample] Visitors to Kyoto book more hands-on craft experiences",
-      "source": "Sample data",
-      "date": "2026-11-06",
-      "url": "",
-      "why": { "ja": "体験や工房見学の案内を、英語でも用意しておくと良いかもしれません。", "en": "An English page about visits or workshops could help." }
+      "title": "Traditional Japanese candles and tops get a Hanukkah spin in Kyoto",
+      "source": "The Jerusalem Post",
+      "date": "2021-12-04",
+      "url": "https://www.jpost.com/diaspora/traditional-japanese-candles-and-tops-get-a-hanukkah-spin-in-kyoto-687798",
+      "image": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/474746",
+      "why": { "ja": "海外のお祝いに合わせた特注の例。冬のご相談が増える今、参考になります。", "en": "Custom candles made for a celebration from another culture. Relevant now that winter requests are rising." }
+    },
+    {
+      "id": "navitime-uchiko-2023",
+      "topic": "kyoto-craft",
+      "title": "Wax nostalgic with traditional candle making in Uchiko",
+      "source": "NAVITIME Travel",
+      "date": "2023-11-15",
+      "url": "https://japantravel.navitime.com/en/area/jp/guide/NTJnews0669-en/",
+      "image": "https://article-image.travel.navitime.jp/img/NTJnews0669-en/IMG_NTJnews0669-en_1.png",
+      "why": { "ja": "愛媛・内子の和ろうそく工房の記事。手仕事の物語は海外の読者にも響きます。", "en": "A candle workshop in Uchiko, Ehime. Stories about the handwork resonate with readers abroad." }
     }
   ]
 }

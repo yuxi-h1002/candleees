@@ -32,13 +32,12 @@ function SignIn() {
               role={isArtisan ? "artisan" : "customer"}
               title={isArtisan ? t("工房の管理画面にログイン", "Sign in to your studio") : t("ログイン・新規登録", "Sign in or create an account")}
             >
-              <p className="flow-fine">
-                {isArtisan ? (
-                  <Link className="text-link" href={`/sign-in?role=customer`}>{t("お客様の方はこちら", "Signing in as a customer?")}</Link>
-                ) : (
-                  <Link className="text-link" href={`/sign-in?role=artisan&next=/artisan`}>{t("工房の方はこちら", "Are you the artisan?")}</Link>
-                )}
-              </p>
+              <div className="role-switch">
+                <span>{isArtisan ? t("お客様ですか？", "Shopping with us?") : t("工房の方ですか？", "Are you the artisan?")}</span>
+                <Link className="button secondary role-switch-button" href={isArtisan ? "/sign-in?role=customer" : "/sign-in?role=artisan&next=/artisan"}>
+                  {isArtisan ? t("お客様としてログイン", "Customer login") : t("職人としてログイン", "Artisan login")} →
+                </Link>
+              </div>
             </SignupPanel>
           </motion.section>
 
