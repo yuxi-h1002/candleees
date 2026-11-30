@@ -1,67 +1,78 @@
 {
-  "updatedAt": "2026-11-26T00:00:00.000Z",
+  "updatedAt": "2026-11-30T02:28:20.512Z",
   "sample": false,
-  "note": "Real articles picked by hand on 2026-11-26. Images are the publishers' own preview (og:image) URLs, shown as link previews and not copied into this repo. The weekly GitHub Action (scripts/fetch-news.mjs) replaces this list with fresh Google News results.",
   "items": [
     {
-      "id": "agata-nakamura-2026",
-      "topic": "wa-rousoku",
-      "title": "中村ローソク｜創業1887年、京の和蝋燭を四代目職人が語る【動画】",
-      "source": "agatajapan",
-      "date": "2026-11",
-      "url": "https://agatajapan.com/shinise/nakamura-rosoku-kyoto-warousoku",
-      "image": "https://agatajapan.com/wp-content/uploads/2026/11/nakamura-rosoku-kyoto-warousoku-thumb.jpg",
-      "why": { "ja": "四代目・田川広一さんの44分のインタビュー動画と工房の紹介。お店のページやSNSで紹介できます。", "en": "A 44-minute interview with the studio's fourth-generation maker, Kōichi Tagawa. Worth sharing on the shop page and social media." }
-    },
-    {
-      "id": "japan-documented-isobe-2026",
-      "topic": "wa-rousoku",
-      "title": "Visit Japan's Oldest Warōsoku Candle Workshop",
-      "source": "Japan Documented",
-      "date": "2026-08-29",
-      "url": "https://japan-documented.com/?p=3514",
-      "image": "https://japan-documented.com/wp-content/uploads/2026/10/isobe-warosoku-workshop-interior.jpg",
-      "why": { "ja": "工房見学を紹介する英語の旅行記事が増えています。海外の方向けの見学案内を考える参考に。", "en": "English travel writers are covering candle workshop visits. A useful model if the studio opens its own doors to visitors." }
-    },
-    {
-      "id": "accessnewswire-scented-2026",
-      "topic": "candle-trend",
-      "title": "Scented Candle Market Outlook 2026–2036: Global Industry to Surpass USD 6,384.3 million by 2036 at 4.5% CAGR",
-      "source": "ACCESS Newswire",
-      "date": "2026-02-23",
-      "url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/scented-candle-market-outlook-2026-2036-global-industry-to-surpa-1139833",
-      "image": "https://app.accessnewswire.com/imagelibrary/0f3cdccd-132d-45a5-956a-376d036e704f/1139833/scented-candle.png",
-      "why": { "ja": "高級志向と天然の蝋への関心が市場を押し上げています。植物の蝋であることは大きな強みです。", "en": "Premium products and natural waxes are driving growth. Plant wax is exactly what this market is looking for." }
-    },
-    {
-      "id": "nikkostyle-workshop-2026",
-      "topic": "wa-rousoku",
-      "title": "2026.3.20（金・祝）開催　和ろうそくワークショップ",
-      "source": "ニッコースタイル名古屋",
-      "date": "2026-02-11",
-      "url": "https://nagoya.nikkostyle.jp/news/warousoku-ws-march2026/",
-      "image": "https://nagoya.nikkostyle.jp/wp-content/uploads/sites/106/2024/02/9D258491-7938-45DD-A65C-6B3381554B33_2.jpg",
-      "why": { "ja": "ホテルの絵付けワークショップが満席に。ホテルや宿との体験コラボの可能性があります。", "en": "A hotel's candle-painting workshop sold out. Hotels and inns could be partners for hands-on events." }
-    },
-    {
-      "id": "jpost-kyoto-hanukkah-2021",
+      "id": "kyoto-craft-0-1795914000000",
       "topic": "kyoto-craft",
-      "title": "Traditional Japanese candles and tops get a Hanukkah spin in Kyoto",
-      "source": "The Jerusalem Post",
-      "date": "2021-12-04",
-      "url": "https://www.jpost.com/diaspora/traditional-japanese-candles-and-tops-get-a-hanukkah-spin-in-kyoto-687798",
-      "image": "https://images.jpost.com/image/upload/f_auto,fl_lossy/q_auto/c_fill,g_faces:center,h_720,w_1280/474746",
-      "why": { "ja": "海外のお祝いに合わせた特注の例。冬のご相談が増える今、参考になります。", "en": "Custom candles made for a celebration from another culture. Relevant now that winter requests are rising." }
+      "title": "京都市中京区で美術学ぶ高校生の「甲子園」海の陶芸にオオサンショウウオの漆芸 光る若い才能",
+      "source": "京都新聞デジタル",
+      "date": "2026-11-29",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9yM20zR2Q0eXh1bGgtYWRETk1NdkdSRnVHSG1QWnh5MHdvYm4zYXpxaG1PMmxPejFqbWVyRHVrTFh0VGpfOUEtT3J5S28xcnBORUZzUW9iZl8?oc=5",
+      "why": {
+        "ja": "京都の工芸の動きは、お店の見せ方や催しの参考になります。",
+        "en": "What other Kyoto crafts are doing can shape how the shop presents itself."
+      }
     },
     {
-      "id": "navitime-uchiko-2023",
+      "id": "home-fragrance-0-1795633647000",
+      "topic": "home-fragrance",
+      "title": "Scented Candle Market Size, Forecasts Report 2026-2035",
+      "source": "Global Market Insights Inc.",
+      "date": "2026-11-25",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBCSGQ4X3FnM0dyQ0xZeDdtb2doeWU4SlRDYUdjM0RYdHRtWlBjSkI5c2RSTEQ3Q1drZ0pTcGhFMnJUSGVIOFFHMGhUS1FCSG00aDZQMnhBcTNqLV95LTFSSGFFWThRNC1Bazl2cnZuOTFNdkIt?oc=5",
+      "why": {
+        "ja": "ススの少なさや植物の蝋は、海外の買い手が重視する点です。",
+        "en": "Low soot and plant wax are what many overseas buyers look for."
+      }
+    },
+    {
+      "id": "kyoto-craft-1-1795519920000",
       "topic": "kyoto-craft",
-      "title": "Wax nostalgic with traditional candle making in Uchiko",
-      "source": "NAVITIME Travel",
-      "date": "2023-11-15",
-      "url": "https://japantravel.navitime.com/en/area/jp/guide/NTJnews0669-en/",
-      "image": "https://article-image.travel.navitime.jp/img/NTJnews0669-en/IMG_NTJnews0669-en_1.png",
-      "why": { "ja": "愛媛・内子の和ろうそく工房の記事。手仕事の物語は海外の読者にも響きます。", "en": "A candle workshop in Uchiko, Ehime. Stories about the handwork resonate with readers abroad." }
+      "title": "京都の伝統工芸と自然が調和する宿泊施設「HANAMIYA」開業予定！「HIYOSHIYA Craft Lab」がインテリアデザインを担当",
+      "source": "STRAIGHT PRESS",
+      "date": "2026-11-24",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5GY0VzdnowWG4zZ3VqbGdpbnRCX3d3SzFTS1hXbnR2bENVQzBpanRjbEpsNWpGNVhfMHlsVzNmUmc0TVVheUpuNmJ6LVV4NV9ablNr?oc=5",
+      "why": {
+        "ja": "京都の工芸の動きは、お店の見せ方や催しの参考になります。",
+        "en": "What other Kyoto crafts are doing can shape how the shop presents itself."
+      }
+    },
+    {
+      "id": "home-fragrance-1-1794211200000",
+      "topic": "home-fragrance",
+      "title": "Home Fragrance Market Size, Share & Growth Report [2034]",
+      "source": "Fortune Business Insights",
+      "date": "2026-11-09",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBYLVdIZ2lBMFItRE9HNk9icnpvYnktMm9jT2txWTVxckw2S2hMbVo2VEN1bVBpdUtpMkJ5Z1FFT2tVa2I5dnhrZXY1WElkTG5DazNJX0FDZ3MwbWJXcGQxS1FLTDRGUlVzSk0yQ2NEUHBCdDVwQjIw?oc=5",
+      "why": {
+        "ja": "ススの少なさや植物の蝋は、海外の買い手が重視する点です。",
+        "en": "Low soot and plant wax are what many overseas buyers look for."
+      }
+    },
+    {
+      "id": "wa-rousoku-1-1785913200000",
+      "topic": "wa-rousoku",
+      "title": "（終了しました）【鹿児島県東串良町】和蝋燭が灯る醤油蔵で、江戸落語を味わう。「山中醤油 5周年記念 桂伸衛門 落語会」開催",
+      "source": "reallocal",
+      "date": "2026-08-05",
+      "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9tdzRUdWZZREZGa1dHd1p5cGEwYzg1Z1NZdG9pN0pUWHhDdG5QakhHZXlkVm5lQXhoVG1tS3FJbXpMcTItWlE?oc=5",
+      "why": {
+        "ja": "和ろうそくの話題は、そのままお店の追い風になります。",
+        "en": "Attention on Japanese candles directly helps the studio."
+      }
+    },
+    {
+      "id": "wa-rousoku-0-1783839600000",
+      "topic": "wa-rousoku",
+      "title": "リサイクルアルミから作る「ねかせる和ろうそく台」で新しい炎を愉しみませんか？",
+      "source": "CAMPFIRE (キャンプファイヤー)",
+      "date": "2026-07-12",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE56N2dib1hBNVBNaWNsdjhUdjlOSzk5a2RVbkI0YXcwVDJIVldmRVY3VWNSZW9SLS1PZlJmV0dTbG5OZ2lVTWVFTWtuSE9hQ296Z2lR?oc=5",
+      "why": {
+        "ja": "和ろうそくの話題は、そのままお店の追い風になります。",
+        "en": "Attention on Japanese candles directly helps the studio."
+      }
     }
   ]
 }
