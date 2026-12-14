@@ -1,9 +1,21 @@
 {
-  "updatedAt": "2026-12-07T02:17:21.614Z",
+  "updatedAt": "2026-12-14T09:23:28.058Z",
   "sample": false,
   "items": [
     {
-      "id": "kyoto-craft-0-1796109829000",
+      "id": "kyoto-craft-0-1797192780000",
+      "topic": "kyoto-craft",
+      "title": "「京七宝」と「京竹工芸」が国指定「伝統的工芸品」に 技能継承へ奮闘、低迷打破へ業界一丸",
+      "source": "京都新聞デジタル",
+      "date": "2026-12-13",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5Jdi12WXdJZTVuQnVNNmNyU3BlY1h1UEJVcUgyWkt0MkdiZmtMdWJLWU5MOFBaNGNCbjB2ODhHQWxTS193UVdnZWxUcUpNVEZsdUVmc1Jya1g?oc=5",
+      "why": {
+        "ja": "京都の工芸の動きは、お店の見せ方や催しの参考になります。",
+        "en": "What other Kyoto crafts are doing can shape how the shop presents itself."
+      }
+    },
+    {
+      "id": "kyoto-craft-1-1796112000000",
       "topic": "kyoto-craft",
       "title": "世界が評価した「技と業」京都の伝統工芸と島津の技術が生み出した新たな価値 | SHIMADZU TODAY",
       "source": "島津製作所",
@@ -15,7 +27,7 @@
       }
     },
     {
-      "id": "home-fragrance-1-1795633647000",
+      "id": "home-fragrance-0-1795633675000",
       "topic": "home-fragrance",
       "title": "Scented Candle Market Size, Forecasts Report 2026-2035",
       "source": "Global Market Insights",
@@ -27,7 +39,7 @@
       }
     },
     {
-      "id": "home-fragrance-0-1795075200000",
+      "id": "home-fragrance-1-1795075200000",
       "topic": "home-fragrance",
       "title": "The Very Best Scented Candles",
       "source": "The New York Times",
@@ -36,18 +48,6 @@
       "why": {
         "ja": "ススの少なさや植物の蝋は、海外の買い手が重視する点です。",
         "en": "Low soot and plant wax are what many overseas buyers look for."
-      }
-    },
-    {
-      "id": "kyoto-craft-1-1792134000000",
-      "topic": "kyoto-craft",
-      "title": "連続講座「お正月を彩る伝統工芸体験教室」の開催",
-      "source": "京都市",
-      "date": "2026-10-16",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1xRk9QQURVdEhZalRyT0JWZTlQOENiR3pPellTc2dCMXYxdjRlOFE3TEVpZ3pqNk5TX3k1bG5rc2UtY04wTEpZbjgzNURZeFQ0UmNxQWlSOTBBQ1AzaVB2WnR2OE1ncFE?oc=5",
-      "why": {
-        "ja": "京都の工芸の動きは、お店の見せ方や催しの参考になります。",
-        "en": "What other Kyoto crafts are doing can shape how the shop presents itself."
       }
     },
     {
@@ -66,7 +66,7 @@
       "id": "wa-rousoku-1-1785913200000",
       "topic": "wa-rousoku",
       "title": "（終了しました）【鹿児島県東串良町】和蝋燭が灯る醤油蔵で、江戸落語を味わう。「山中醤油 5周年記念 桂伸衛門 落語会」開催",
-      "source": "real local",
+      "source": "reallocal",
       "date": "2026-08-05",
       "url": "https://news.google.com/rss/articles/CBMiRkFVX3lxTE9tdzRUdWZZREZGa1dHd1p5cGEwYzg1Z1NZdG9pN0pUWHhDdG5QakhHZXlkVm5lQXhoVG1tS3FJbXpMcTItWlE?oc=5",
       "why": {
